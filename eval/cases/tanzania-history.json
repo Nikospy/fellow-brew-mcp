@@ -1,0 +1,119 @@
+{
+ "case": "tanzania-history",
+ "userRequest": "Zrób mi przepisy na Aiden dla tej kawy, 300 ml.",
+ "coffeeCard": {
+  "name": "Tanzania Bourbon KT423",
+  "roaster": "Paloma",
+  "origin": "Tanzania",
+  "region": "Songwe, Mbozi",
+  "variety": "Bourbon, KT423",
+  "process": "Washed",
+  "roastDate": "2026-06-17",
+  "tastingNotes": [
+   "cocoa",
+   "raisins",
+   "cranberry",
+   "orange"
+  ]
+ },
+ "historyToolResult": {
+  "coffeeId": "coffee_tanzania",
+  "matchedBy": "identity",
+  "similarCoffees": [],
+  "proposals": [
+   {
+    "recipeId": "recipe_t1",
+    "title": "Tanzania fine gradient 95.3-94.4",
+    "status": "applied",
+    "primaryLever": null,
+    "params": {
+     "waterMl": 300,
+     "ratio": 16,
+     "grinderSetting": "6.5",
+     "bloomTemperatureC": 95.3,
+     "pulseTemperaturesC": [
+      95.3,
+      95,
+      94.7,
+      94.4
+     ],
+     "bloomEnabled": true,
+     "bloomRatio": 2.5,
+     "bloomDurationS": 35,
+     "pulseCount": 4,
+     "pulseIntervalS": 30
+    }
+   },
+   {
+    "recipeId": "recipe_t2",
+    "title": "Tanzania 2-pulse calmer alternative",
+    "status": "applied",
+    "primaryLever": null,
+    "params": {
+     "waterMl": 300,
+     "ratio": 16.5,
+     "grinderSetting": "6.5",
+     "bloomTemperatureC": 94,
+     "pulseTemperaturesC": [
+      93.5,
+      93
+     ],
+     "bloomEnabled": true,
+     "bloomRatio": 2.5,
+     "bloomDurationS": 35,
+     "pulseCount": 2,
+     "pulseIntervalS": 30
+    }
+   }
+  ],
+  "runs": [
+   {
+    "brewRunId": "run_1",
+    "recipeId": "recipe_t2",
+    "actual_grinder_setting": "6.5",
+    "brew_time_s": 205,
+    "rating": 3,
+    "feedback_raw_text": "Kwaśna i trochę wodnista, krótki finisz, mało słodyczy.",
+    "feedback": {
+     "rawText": "Kwaśna i trochę wodnista, krótki finisz, mało słodyczy.",
+     "acidity": "high",
+     "body": "light"
+    }
+   }
+  ],
+  "unratedApplied": [],
+  "nextStep": "Kawa ma ocenione parzenia: następny zestaw to dial-in od najlepiej ocenionej receptury, w kierunku wskazanym przez feedback. Nie powtarzaj receptur z proposals."
+ },
+ "researchPack": [
+  {
+   "id": "s1",
+   "url": "https://www.coffeedesk.com/product/Paloma-Tanzania-Sambewe-Washed-Omniroast-250-G",
+   "title": "Paloma Tanzania Sambewe Washed Omniroast 250 g",
+   "snippet": "Listing identifies the coffee as Tanzania, Songwe Mbozi, washed, Bourbon and KT423, medium roast, with cocoa, raisins, cranberry and orange notes."
+  },
+  {
+   "id": "s2",
+   "url": "https://fellowproducts.com/pages/brew-guides/washed-aiden-brew-guide",
+   "title": "Aiden Brew Guide — Washed Coffee",
+   "snippet": "Fellow's washed-coffee Aiden guide uses ratio 1:16, a 1:3 bloom, 35-second bloom for single serve/small batch and four pulses at 30-second intervals."
+  },
+  {
+   "id": "s3",
+   "url": "https://www.equatorcoffees.com/blogs/guides/fellow-aiden",
+   "title": "Fellow Aiden Recipe",
+   "snippet": "A washed-process single-origin Aiden example uses a 1:16 ratio, 35-second bloom and two pulses at 30-second intervals."
+  },
+  {
+   "id": "s4",
+   "url": "https://www.nature.com/articles/s41598-020-73341-4",
+   "title": "Brew temperature, at fixed brew strength and extraction, has little impact on the sensory profile of drip brew coffee",
+   "snippet": "The study found that temperature affects extraction dynamics, but when final TDS and extraction yield were matched, temperature alone had little perceptible sensory impact."
+  },
+  {
+   "id": "s5",
+   "url": "https://help.fellowproducts.com/hc/en-us/articles/29101533994267-How-should-I-dial-in-my-grinder-when-brewing-with-Aiden-Getting-Started-With-Aiden-Pt-3",
+   "title": "How should I dial in your grinder when brewing with Aiden?",
+   "snippet": "Fellow recommends starting an Opus at 6.5 for Aiden single brews of 150–450 ml; it is a starting point to dial in by taste."
+  }
+ ]
+}

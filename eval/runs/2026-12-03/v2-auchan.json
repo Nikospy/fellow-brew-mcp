@@ -1,0 +1,227 @@
+{
+  "coffee": {
+    "name": "Auchan „Pewni Dobrego” (ciemne palenie)",
+    "roaster": null,
+    "origin": null,
+    "region": null,
+    "producer": null,
+    "variety": null,
+    "process": null,
+    "roastLevel": "dark",
+    "roastDate": null,
+    "tastingNotes": [],
+    "labelRawText": null,
+    "provenance": {
+      "name": "observed",
+      "roastLevel": "observed",
+      "tastingNotes": "observed",
+      "roaster": "unknown",
+      "origin": "unknown",
+      "region": "unknown",
+      "producer": "unknown",
+      "variety": "unknown",
+      "process": "unknown",
+      "roastDate": "unknown",
+      "labelRawText": "unknown"
+    }
+  },
+  "waterMl": 300,
+  "research": {
+    "provider": "raycast-agent",
+    "query": "dark roast pour over Fellow Aiden low temperature coarse grind; Auchan Pewni Dobrego dark roast coffee",
+    "summary": "O tej konkretnej kawie nie znalazłem nic: brak strony produktu, składu mieszanki (arabica/robusta), obróbki, odmiany, daty palenia i nut. Wyniki dotyczą tylko ogólnej wiedzy o ciemnym paleniu i Aiden, więc to hipotezy, nie fakty o tej kawie. Zgodnie wskazują: kruche, porowate, bardzo rozpuszczalne ziarno ciemnej kawy wymaga niższej temperatury (ok. 80-90°C), grubszego mielenia i małej agitacji; pojedyncze źródło (s7) sugeruje odwrotnie, malejącą krzywą od wysokiej temperatury, dla body.",
+    "sources": [
+      {
+        "id": "s1",
+        "url": "https://www.reddit.com/r/FellowProducts/comments/1gnm15e/aiden_with_dark_roasts/",
+        "title": "Aiden with dark roasts — r/FellowProducts",
+        "snippet": "Single Serve: ratio 1:16, bloom ratio 1:2, bloom 35 s at 190°F (88°C), pulses 185/185/180°F (85/85/82°C), 20 s between pulses, 3 pulses. „Lowering the water temperature had the most impact.”"
+      },
+      {
+        "id": "s2",
+        "url": "https://coffee-guide.jp/en/brewing/coffee-water-temperature-effect-guide",
+        "title": "How Water Temperature Affects Coffee Flavor",
+        "snippet": "Dark roast target 86–91°C: darker roasts’ cellular structure breaks down and extracts easier; lower temps prevent harsh, tobacco-like bitterness and draw out chocolate/body."
+      },
+      {
+        "id": "s3",
+        "url": "https://www.brewmance.fr/en/guide/coffee-temperature-extraction-guide/",
+        "title": "Coffee Temperature & Extraction Guide",
+        "snippet": "Dark roasts are brittle, porous, highly soluble; hot water → ashy, acrid cup. Drop to 88–92°C; over-extraction fixes: coarser grind, lower temp, shorter contact time."
+      },
+      {
+        "id": "s4",
+        "url": "https://gota.cafe/en/recipes/v60-02/v60-dark-roast-low-temp",
+        "title": "Dark Roast Low-Temp V60",
+        "snippet": "85°C, coarse grind, few large pours minimize agitation; standard 92–96°C over-extracts dark roasts into bitter/ashy; low temp + coarse grind keeps chocolatey sweetness."
+      },
+      {
+        "id": "s5",
+        "url": "https://letter.coffee/p/dark-roasts-on-pour-over/",
+        "title": "Brewing Dark Roasts on Pour Over",
+        "snippet": "Go below 85°C, sometimes 80°C; grind coarse like French press; little bloom (~30 s) needed; minimal agitation to keep light body and avoid over-extraction."
+      },
+      {
+        "id": "s6",
+        "url": "https://www.reddit.com/r/FellowProducts/comments/1iolar7/aiden_brew_profile_advice/",
+        "title": "Aiden Brew Profile Advice",
+        "snippet": "Dark roast + oily surface: brittle structure extracts faster → lower brew temp; extend bloom 45→50 s for CO₂ release; increase pulse spacing 30→35 s because oily beans drain slower."
+      },
+      {
+        "id": "s7",
+        "url": "https://www.reddit.com/r/FellowProducts/comments/1giku2q/aiden_guided_brewguide/lv60wop/",
+        "title": "Aiden Guided Brew…Guide?",
+        "snippet": "Higher initial temperature, lower finish: increases early extraction, pulls robust flavors and oils — great for dark roasts with complex body."
+      },
+      {
+        "id": "s8",
+        "url": "https://note.com/n_heavy_k/n/na5756effcbe2?hl=en",
+        "title": "How should I brew beans that are too bitter?",
+        "snippet": "Dark roast: brew below 90°C, ideally ~80–85°C; slightly shorter total brew time (2–3 min) to balance bitterness."
+      },
+      {
+        "id": "s9",
+        "url": "https://fellowproducts.com/pages/brew-guides/washed-aiden-brew-guide",
+        "title": "Fellow Aiden Brew Guide",
+        "snippet": "Referencja do struktury profilu Aiden: bloom + sekwencja pulsów z osobnymi temperaturami dla single serve i batch."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "Nie znaleziono żadnych danych o tej konkretnej kawie (skład mieszanki, obróbka, odmiana, data palenia, nuty). Jedyny pewny fakt to ciemne palenie z etykiety; reszta to wnioskowanie z kategorii kawy marketowej.",
+        "sourceIds": [],
+        "confidence": "high"
+      },
+      {
+        "claim": "Ciemne ziarno jest kruche, porowate i bardzo rozpuszczalne; gorąca woda daje popielaty, ostry napar. Zalecana temperatura to ok. 80-90°C, a przy goryczy pomaga niższa temperatura i grubsze mielenie.",
+        "sourceIds": ["s2", "s3", "s4", "s5", "s8"],
+        "confidence": "medium"
+      },
+      {
+        "claim": "Na Aiden niższa temperatura miała największy wpływ na ciemne palenie; przykładowy profil to ratio 1:16, bloom 35 s i pulsy 85/85/82°C co 20 s.",
+        "sourceIds": ["s1"],
+        "confidence": "low"
+      },
+      {
+        "claim": "Mała agitacja i kilka dużych wlewów chronią lekkie body i ograniczają nadekstrakcję ciemnej kawy.",
+        "sourceIds": ["s4", "s5"],
+        "confidence": "low"
+      },
+      {
+        "claim": "Olejowata powierzchnia ciemnych ziaren spowalnia odpływ, więc dłuższy odstęp między pulsami bywa potrzebny; bloom przedłuża się dla CO₂ tylko przy świeżej kawie.",
+        "sourceIds": ["s6"],
+        "confidence": "low"
+      },
+      {
+        "claim": "Sprzeczny trop: wyższa temperatura na początku i niższa na końcu ma wydobywać oleje i body z ciemnych kaw. Jedno źródło forumowe, więc to hipoteza do osobnego testu, nie podstawa tego zestawu.",
+        "sourceIds": ["s7"],
+        "confidence": "low"
+      },
+      {
+        "claim": "Przewodnik Fellow opisuje strukturę profilu Aiden (bloom i pulsy z osobnymi temperaturami), nie tę kawę.",
+        "sourceIds": ["s9"],
+        "confidence": "high"
+      }
+    ]
+  },
+  "coffeeDiagnosis": "Etykieta mówi tylko tyle, że to ciemne palenie z marketu; nie wiadomo, czy to mieszanka z robustą, ani kiedy ją palono, więc zakładam typowy profil taniej, ciemnej kawy, czyli nie kwiatowej, tylko czekoladowo-palonej. Takie ziarno jest kruche, porowate i bardzo rozpuszczalne, więc bez problemu odda dużo w krótkim czasie, a gorycz i popiół pojawią się, gdy dodamy energii: gorącej wody, drobnego mielenia albo intensywnego mieszania. Brak daty palenia i pewnie dłuższy czas od palenia oznaczają mało CO₂, więc długi bloom nie jest potrzebny. Celem jest słodycz i body, a nie złożoność, bo tej kawa nie ma. Główne ryzyko w filiżance: gorzko, ściągająco i mętnie z popielatym posmakiem; przy zbyt łagodnym podejściu kawa może wyjść za to pusta i wodnista.",
+  "proposalSummary": "Cztery hipotezy dla ciemnej kawy marketowej o nieznanym składzie i wieku. Wszystkie wychodzą z założenia, że głównym ryzykiem jest gorycz i popiół. Baseline to mój najlepszy strzał, a trzy pozostałe zmieniają po jednej dźwigni: grubsze mielenie, niższa temperatura i mniej pulsów z dłuższymi przerwami. Dźwignia ratio i kształt krzywej temperatury (np. malejąca z s7) zostają na kolejną rundę, gdy wiadomo, w którą stronę pójść.",
+  "proposals": [
+    {
+      "title": "Baseline: łagodnie na ciemną mieszankę",
+      "variation": "baseline",
+      "primaryLever": "baseline",
+      "hypothesis": "Umiarkowanie gruby przemiał, temperatura obniżona względem standardu i krótki bloom dadzą słodycz i body bez popiołu.",
+      "tasteTarget": "Czekoladowa słodycz, okrągłe body, gorycz kontrolowana.",
+      "predictedCup": "Środek zestawu: czekoladowo, wyraźne body, lekka gorycz na finiszu; mniej ostra niż w wariancie z wyższym ekstrakcyjnym ciśnieniem, bardziej pełna niż niskotemperaturowa.",
+      "falsifiedIf": "Gorycz i popielaty finisz dominują nad słodyczą albo kawa jest pusta i kwaśna; wtedy ten punkt wyjścia jest źle ustawiony.",
+      "rationale": "Ciemne ziarno jest rozpuszczalne, więc temperatura poniżej standardu i grubszy przemiał od przewodnika. Bloom krótki, bo kawa z marketu prawdopodobnie jest już odgazowana. Odstęp między pulsami dłuższy, bo oleiste ziarno wolniej odpływa.",
+      "experiment": "Zaparz w całości zgodnie z parametrami i oceń słodycz, gorycz i ściągliwość; to punkt odniesienia dla pozostałych trzech.",
+      "confidence": "medium",
+      "risk": "medium",
+      "sourceIds": ["s1", "s2", "s3", "s6"],
+      "waterMl": 300,
+      "ratio": 16,
+      "grinderSetting": "7.5",
+      "temperatureC": 86,
+      "bloomEnabled": true,
+      "bloomRatio": 2,
+      "bloomDurationS": 25,
+      "pulseCount": 3,
+      "pulseIntervalS": 25
+    },
+    {
+      "title": "Grubo: mniej ekstrakcji z kruchego ziarna",
+      "variation": "coarse grind",
+      "primaryLever": "grind",
+      "hypothesis": "Bardzo gruby przemiał ograniczy ekstrakcję gorzkich związków z kruchych ziaren bez obniżania temperatury.",
+      "tasteTarget": "Czystsza, lżejsza filiżanka z mniejszą ściągliwością.",
+      "predictedCup": "Najczystsza i najlżejsza z czterech; mniej goryczy i mętności niż baseline, ale może być cieńsza i mniej czekoladowa.",
+      "falsifiedIf": "Kawa jest kwaśna, wodnista i bez słodyczy, albo nie jest mniej gorzka niż baseline; wtedy mielenie nie jest dźwignią dla tej kawy.",
+      "rationale": "Źródła wskazują grubsze mielenie jako pierwszy ruch przy nadekstrakcji ciemnej kawy; zmieniam tylko młynek o próg 1,0.",
+      "experiment": "Te same parametry co baseline, tylko młynek grubiej; porównaj gorycz, body i klarowność z baseline.",
+      "confidence": "medium",
+      "risk": "medium",
+      "sourceIds": ["s3", "s5"],
+      "waterMl": 300,
+      "ratio": 16,
+      "grinderSetting": "8.5",
+      "temperatureC": 86,
+      "bloomEnabled": true,
+      "bloomRatio": 2,
+      "bloomDurationS": 25,
+      "pulseCount": 3,
+      "pulseIntervalS": 25
+    },
+    {
+      "title": "Zimniej: temperatura jako hamulec goryczy",
+      "variation": "low temperature",
+      "primaryLever": "temperature",
+      "hypothesis": "Niska, stała temperatura przy tym samym przemiale uratuje czekoladową słodycz kosztem rozpuszczalności.",
+      "tasteTarget": "Gładka, słodka, kakaowa filiżanka bez popiołu.",
+      "predictedCup": "Najsłodsza i najgładsza, z najmniejszą goryczą; może mieć mniej głębi i palonego aromatu niż baseline, a przy za niskiej ekstrakcji lekki posmak kwaśnej pustki.",
+      "falsifiedIf": "Filiżanka jest płaska, kwaśna i pusta, bez słodyczy, albo gorycz jest taka sama jak w baseline; wtedy temperatura nie jest główną przyczyną goryczy.",
+      "rationale": "Kilka źródeł wskazuje 80-85°C dla ciemnych kaw i temperaturę jako najsilniejszy ruch na Aiden; obniżam o 4°C, powyżej progu, a reszta jak baseline.",
+      "experiment": "Parametry jak baseline, ale stała temperatura niższa o 4°C; oceń słodycz, gorycz i czy nie wyszło pusto.",
+      "confidence": "medium",
+      "risk": "medium",
+      "sourceIds": ["s1", "s4", "s5", "s8"],
+      "waterMl": 300,
+      "ratio": 16,
+      "grinderSetting": "7.5",
+      "temperatureC": 82,
+      "bloomEnabled": true,
+      "bloomRatio": 2,
+      "bloomDurationS": 25,
+      "pulseCount": 3,
+      "pulseIntervalS": 25
+    },
+    {
+      "title": "Spokojnie: dwa duże wlewy",
+      "variation": "low agitation",
+      "primaryLever": "agitation",
+      "hypothesis": "Dwa duże pulsy z długą przerwą ograniczą mieszanie złoża, a więc drobiny i mętną gorycz, przy zachowaniu body.",
+      "tasteTarget": "Czysta filiżanka z zachowanym body i mniej mętna.",
+      "predictedCup": "Czystsza i mniej mętna niż baseline, z podobną słodyczą; ryzyko nierównej ekstrakcji i lekkiej kwasowości w środku, bo woda przepływa mniej równomiernie.",
+      "falsifiedIf": "Kawa jest tak samo mętna i gorzka jak baseline, albo wychodzi nierówna: kwaśna i gorzka naraz; wtedy liczba pulsów nie ma znaczenia.",
+      "rationale": "Źródła zalecają minimalną agitację dla ciemnych kaw, a wolny odpływ oleistego ziarna uzasadnia dłuższy odstęp; zmieniam liczbę pulsów o 1 i odstęp o 20 s.",
+      "experiment": "Parametry jak baseline, ale dwa pulsy co 45 s; oceń klarowność i mętność względem baseline.",
+      "confidence": "low",
+      "risk": "medium",
+      "sourceIds": ["s4", "s5", "s6"],
+      "waterMl": 300,
+      "ratio": 16,
+      "grinderSetting": "7.5",
+      "temperatureC": 86,
+      "bloomEnabled": true,
+      "bloomRatio": 2,
+      "bloomDurationS": 25,
+      "pulseCount": 2,
+      "pulseIntervalS": 45
+    }
+  ],
+  "agent": {
+    "model": "eval",
+    "workflowVersion": "coffee-agent-workflow-v2"
+  }
+}

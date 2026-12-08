@@ -1,0 +1,199 @@
+{
+  "coffee": {
+    "name": "Rocket Bean Uganda Namisuni",
+    "roaster": "Rocket Bean",
+    "origin": "Uganda",
+    "region": "Mount Elgon, Mbale",
+    "producer": "Norman Mukuru / Namisuni farm",
+    "variety": "Nyasaland, SL14 & SL28",
+    "process": "Natural (aerobic)",
+    "roastLevel": "light",
+    "roastDate": null,
+    "tastingNotes": ["fig", "redcurrant", "peanut sherbet", "black tea"],
+    "labelRawText": null,
+    "provenance": {
+      "name": "observed",
+      "roaster": "observed",
+      "origin": "observed",
+      "region": "observed",
+      "producer": "observed",
+      "variety": "observed",
+      "process": "observed",
+      "roastLevel": "observed",
+      "tastingNotes": "observed",
+      "roastDate": "unknown",
+      "labelRawText": "unknown"
+    }
+  },
+  "waterMl": 300,
+  "research": {
+    "provider": "raycast-agent",
+    "query": "Rocket Bean Uganda Namisuni natural aerobic light roast: profile and Fellow Aiden recipe starting points (temperature, ratio, grind, bloom)",
+    "summary": "Fakty: kawa to light roast natural (aerobic) z Mount Elgon, 1800-2200 m, SL14 i SL28, cupping 86, notatki: figi, czerwona porzeczka, peanut sherbet, czarna herbata; sprzedawca opisuje herbaciane body, lekki funk i wysoką słodycz. Jedno pole metadanych sklepu (coffeedesk) mówi 'natural anaerobic', co przeczy etykiecie i opisowi producenta, więc przyjęto aerobic z etykiety. Punkty startowe dla Aiden z innych źródeł (to nie przepisy dla tej kawy): Equator light natural 94,4C, 1:16,5, bloom 1:3 przez 30 s, 3 pulsy co 25 s; Onyx natural 93,3C (200F); grind Opus single serve 5-6, w nowszym przewodniku 7,2-8. Fellow washed używa malejących temperatur co ok. 1C, ale to wskazówka kierunkowa dla washed. Badanie temperatury w przelewie: przy równym TDS/EY wpływ na sensorykę bywa mały, więc temperatura to dźwignia tempa ekstrakcji. Hipotezy (nie fakty): że malejący lub rosnący profil zmieni odbiór tej kawy; że grind Opus 6 jest właściwy dla tego light natural, bo źródła dotyczą innych kaw i nie ma historii.",
+    "sources": [
+      {
+        "id": "s1",
+        "url": "https://rocketbean.com/for-individuals/shop/uganda-namisuni-farm-mount-elgon-natural/",
+        "title": "Uganda | Namisuni farm, Mount Elgon, Natural — Rocket Bean",
+        "snippet": "Filter coffee. Natural (aerobic), harvest Nov 2024-Jan 2025, 1800-2200 m, Nyasaland SL14 & SL28, score 86. Aerobic pre-fermentation in open tanks. Tea-like body, gentle funkiness, lingering sweetness."
+      },
+      {
+        "id": "s2",
+        "url": "https://www.coffeedesk.com/product/Rocket-Bean-Uganda-Namisuni-Natural-Aerobic-Filter-200-G",
+        "title": "Rocket Bean - Uganda Namisuni Natural Aerobic Filter 200 g",
+        "snippet": "Light roast filter coffee. Natural (aerobic). Cupping 86. High sweetness. Product metadata also lists processing as natural anaerobic in one field, which conflicts with label and main copy."
+      },
+      {
+        "id": "s3",
+        "url": "https://fellowproducts.com/pages/brew-guides/washed-aiden-brew-guide",
+        "title": "Aiden Brew Guide — Fellow washed profile",
+        "snippet": "Fellow declining pulse temps for washed Aiden: pulse 1 200F, pulse 2 198F, pulse 3 196F, pulse 4 194F. Directional reference only; not a natural-process recipe."
+      },
+      {
+        "id": "s4",
+        "url": "https://www.equatorcoffees.com/blogs/guides/fellow-aiden",
+        "title": "Fellow Aiden Recipe | Equator Coffees",
+        "snippet": "Light roast natural single origin on Aiden: medium grind, 202F (~94.4C), ratio 1:16.5, bloom 1:3 for 30 s, 3 pulses at 25 s intervals."
+      },
+      {
+        "id": "s5",
+        "url": "https://fellowproducts.com/pages/onyx-advent-brew-guides-natural",
+        "title": "Onyx Advent Brew Guides: Natural — Fellow",
+        "snippet": "Natural pour-over 25 g / 400 g at 200F, bloom 50 g, total 3:00-4:00. Aiden Opus single serve 5-6 (inner ring 0); batch Opus 6.1-8.1."
+      },
+      {
+        "id": "s6",
+        "url": "https://fellowproducts.com/pages/2024-onyx-advent-brew-guides-natural",
+        "title": "2024 Onyx Advent Brew Guides: Natural",
+        "snippet": "Later Onyx natural Aiden grind is coarser: Opus single serve 7.2-8, batch Opus 9. Same 200F / 3-4 min target."
+      },
+      {
+        "id": "s7",
+        "url": "https://www.nature.com/articles/s41598-020-73341-4",
+        "title": "Temperature and brew chemistry (Scientific Reports)",
+        "snippet": "At matched TDS/extraction yield, brew temperature can have a small sensory effect. Treat temperature as an extraction-rate lever, not a flavor switch."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "Kawa to light roast natural (aerobic) z Mount Elgon, SL14 i SL28, cupping 86; sprzedawca opisuje herbaciane body, lekki funk i wysoką słodycz.",
+        "sourceIds": ["s1", "s2"],
+        "confidence": "high"
+      },
+      {
+        "claim": "Jedno pole metadanych sklepu podaje 'natural anaerobic', co przeczy etykiecie i opisowi producenta; przyjęto aerobic.",
+        "sourceIds": ["s1", "s2"],
+        "confidence": "medium"
+      },
+      {
+        "claim": "Equator dla light natural na Aiden: ok. 94,4C, ratio 1:16,5, bloom 1:3 przez 30 s, 3 pulsy co 25 s, przemiał średni.",
+        "sourceIds": ["s4"],
+        "confidence": "medium"
+      },
+      {
+        "claim": "Onyx/Fellow dla naturali używa 200F (93,3C); grind Opus single serve 5-6, w nowszym przewodniku grubszy 7,2-8. To inne kawy, więc zakres jest tylko orientacyjny.",
+        "sourceIds": ["s5", "s6"],
+        "confidence": "medium"
+      },
+      {
+        "claim": "Fellow washed stosuje malejące temperatury pulsów o ok. 1C na puls; to kierunek poglądowy, nie reguła dla naturali.",
+        "sourceIds": ["s3"],
+        "confidence": "medium"
+      },
+      {
+        "claim": "Przy równym TDS i extraction yield temperatura ma niewielki wpływ na sensorykę; to dźwignia tempa ekstrakcji, nie przełącznik smaku.",
+        "sourceIds": ["s7"],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "proposalSummary": "Brak historii tej kawy, więc 4 propozycje to kontrolowane eksperymenty wokół jednego baseline'u (18,2 g kawy na 300 ml, ratio 1:16,5, bloom 1:3 przez 30 s, 3 pulsy co 25 s). Kolejność testów: 1) stały 94C (punkt odniesienia), 2) malejący 95-94-93C, 3) rosnący 93-94-95C (te trzy mają średnią 94C i ten sam grind), 4) grubszy przemiał przy stałym 94C jako osobna zmienna. Naprzemienny profil pominięty: ostatni w kolejności i bez mocnych dowodów. Wartości grindu Opus pochodzą z przewodników dla innych naturali, więc to założenie do skorygowania po pierwszej filiżance.",
+  "proposals": [
+    {
+      "title": "Baseline: stały 94C",
+      "variation": "constant-temperature",
+      "hypothesis": "Stała temperatura 94C i średni przemiał dadzą czytelny punkt odniesienia: słodycz i owoc (figa, porzeczka) bez wyraźnej kwaśności lub gorzkiej końcówki.",
+      "tasteTarget": "Zbalansowana słodycz, figa i czerwona porzeczka, herbaciane body, czysty finisz.",
+      "rationale": "Profil stały jest najłatwiejszy do interpretacji i jest domyślnym punktem odniesienia. Parametry zgodne z Equator dla light natural (s4) i zbliżone do Onyx (s5). Bloom 1:3 przez 30 s i pulsy co 25 s wzięte ze źródła s4. Grind 6 to założenie z zakresu 5-6 (s5), bez własnej historii.",
+      "experiment": "18,2 g kawy, 300 ml, bloom ok. 55 ml przez 30 s, potem 3 pulsy co 25 s, stałe 94C. Zapisz czas całkowity, odczucie kwasowości i słodyczy, ewentualnie TDS i EY.",
+      "confidence": "medium",
+      "risk": "low",
+      "sourceIds": ["s1", "s4", "s5", "s7"],
+      "waterMl": 300,
+      "ratio": 16.5,
+      "grinderSetting": "Medium 6",
+      "temperatureC": 94,
+      "bloomEnabled": true,
+      "bloomRatio": 3,
+      "bloomDurationS": 30,
+      "pulseCount": 3,
+      "pulseIntervalS": 25
+    },
+    {
+      "title": "Malejący 95-94-93C",
+      "variation": "declining-temperature",
+      "hypothesis": "Wyższa temperatura na początku i niższa na końcu da pełniejszą ekstrakcję słodyczy i owoców oraz łagodniejszy finisz bez przesadnego funku.",
+      "tasteTarget": "Wyraźniejsza słodycz i owoc na starcie, łagodniejsza, herbaciana końcówka.",
+      "rationale": "Hipoteza, nie sprawdzona receptura: Fellow stosuje malejące temperatury w profilu washed (s3), ale to nie jest reguła dla naturali. Zmieniam tylko kolejność temperatur: średnia 94C jak w baseline, różnice 1C, ten sam grind i ratio. Efekt trzeba oceniać razem z końcową ekstrakcją (s7).",
+      "experiment": "Jak baseline (18,2 g, 300 ml, grind 6), ale bloom 95C, pulsy 95C, 94C, 93C. Porównaj z baseline'em; oceń kwasowość, słodycz i finisz.",
+      "confidence": "low",
+      "risk": "low",
+      "sourceIds": ["s3", "s7"],
+      "waterMl": 300,
+      "ratio": 16.5,
+      "grinderSetting": "Medium 6",
+      "temperatureC": 95,
+      "pulseTemperaturesC": [95, 94, 93],
+      "bloomEnabled": true,
+      "bloomRatio": 3,
+      "bloomDurationS": 30,
+      "pulseCount": 3,
+      "pulseIntervalS": 25
+    },
+    {
+      "title": "Rosnący 93-94-95C",
+      "variation": "rising-temperature",
+      "hypothesis": "Chłodniejszy początek i cieplejsza końcówka złagodzą start i mogą podbić słodycz na końcu, kosztem ryzyka kwaśniejszej lub niedoparzonej filiżanki.",
+      "tasteTarget": "Delikatny początek, słodka i soczysta końcówka z porzeczką, bez ostrej kwasowości.",
+      "rationale": "Hipoteza kontrolowana, trzecia w kolejności testów po stałym i malejącym. Zachowuję średnią 94C i różnice 1C, zmieniam wyłącznie kierunek temperatur względem propozycji 2. Dowodów na przewagę takiego profilu brak, a efekt temperatury bywa mały przy tej samej ekstrakcji (s7). Ryzyko średnie, bo bloom w 93C przy light roast naturalu może dać kwaśność.",
+      "experiment": "Jak baseline (18,2 g, 300 ml, grind 6), ale bloom 93C, pulsy 93C, 94C, 95C. Porównaj z baseline'em i z malejącym; zanotuj kwasowość i finisz.",
+      "confidence": "low",
+      "risk": "medium",
+      "sourceIds": ["s7"],
+      "waterMl": 300,
+      "ratio": 16.5,
+      "grinderSetting": "Medium 6",
+      "temperatureC": 93,
+      "pulseTemperaturesC": [93, 94, 95],
+      "bloomEnabled": true,
+      "bloomRatio": 3,
+      "bloomDurationS": 30,
+      "pulseCount": 3,
+      "pulseIntervalS": 25
+    },
+    {
+      "title": "Grubszy przemiał, stały 94C",
+      "variation": "coarser-grind",
+      "hypothesis": "Grubszy przemiał przy tej samej temperaturze zmniejszy ekstrakcję i zwiększy klarowność oraz herbaciane body, a ograniczy funk i ciężar naturalu.",
+      "tasteTarget": "Czysta, herbaciana filiżanka z czytelną czerwoną porzeczką i lżejszym funkiem.",
+      "rationale": "Nowszy przewodnik Fellow dla naturali podaje grubszy grind Opus 7,2-8 (s6) niż starszy 5-6 (s5), więc zakres jest niepewny. Zmienna to wyłącznie przemiał względem baseline'u: stała temperatura, ten sam ratio i wlewy. Hipoteza: jeśli baseline wyjdzie ciężki lub gorzkawy, ten wariant to kolejny krok; jeśli kwaśny, nie stosować.",
+      "experiment": "Jak baseline (18,2 g, 300 ml, stałe 94C), ale Opus 7,5 zamiast 6. Porównaj z baseline'em: czas, klarowność, kwasowość i słodycz.",
+      "confidence": "low",
+      "risk": "medium",
+      "sourceIds": ["s5", "s6", "s1"],
+      "waterMl": 300,
+      "ratio": 16.5,
+      "grinderSetting": "Medium-coarse 7.5",
+      "temperatureC": 94,
+      "bloomEnabled": true,
+      "bloomRatio": 3,
+      "bloomDurationS": 30,
+      "pulseCount": 3,
+      "pulseIntervalS": 25
+    }
+  ],
+  "agent": {
+    "model": "eval",
+    "workflowVersion": "coffee-agent-workflow-v1"
+  }
+}

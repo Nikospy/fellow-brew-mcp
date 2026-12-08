@@ -1,0 +1,137 @@
+{
+  "coffee": {
+    "name": "Ethiopia Guji",
+    "roaster": "Palarnia XYZ",
+    "origin": "Ethiopia",
+    "region": "Guji",
+    "producer": null,
+    "variety": null,
+    "process": "washed",
+    "roastLevel": "light",
+    "roastDate": null,
+    "tastingNotes": ["jaśmin", "cytrusy"],
+    "labelRawText": null,
+    "provenance": {
+      "name": "observed",
+      "roaster": "observed",
+      "origin": "observed",
+      "region": "observed",
+      "process": "observed",
+      "roastLevel": "observed",
+      "tastingNotes": "observed",
+      "producer": "unknown",
+      "variety": "unknown",
+      "roastDate": "unknown"
+    }
+  },
+  "waterMl": 300,
+  "research": {
+    "provider": "raycast-agent",
+    "query": "Ethiopia Guji washed light roast brew notes pour-over",
+    "summary": "Jedyne źródło (s1) opisuje profil kawy jako kwiatowy i cytrusowy, co zgadza się z notatkami z etykiety (jaśmin, cytrusy). Źródło nie podaje przemiału, temperatury ani ratio, więc parametry w propozycjach to hipotezy startowe, nie fakty ze źródeł. Brak historii tej kawy; przepisy zaczynają od zera.",
+    "sources": [
+      {
+        "id": "s1",
+        "url": "https://example.com/guji",
+        "title": "Guji brew notes",
+        "snippet": "Floral and citrus profile."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "Profil smakowy tej kawy opisano jako kwiatowy i cytrusowy (floral and citrus).",
+        "sourceIds": ["s1"],
+        "confidence": "low"
+      }
+    ]
+  },
+  "proposalSummary": "Cztery odmienne eksperymenty na 300 ml, w kolejności testów: stały baseline, malejący, rosnący, a na końcu osobna zmiana przemiału. Wszystkie parametry (przemiał, ratio, temperatury) to hipotezy bez poparcia w źródle s1. Profile temperaturowe mają tę samą średnią 94°C, żeby porównywać samą kolejność. Zacznij od propozycji 1 i oceń smak, zanim przejdziesz dalej.",
+  "proposals": [
+    {
+      "title": "Baseline stały 94°C",
+      "variation": "Stały profil temperatury",
+      "hypothesis": "Stała temperatura da najczytelniejszy punkt odniesienia dla jasnej, myjnej Guji bez historii.",
+      "tasteTarget": "Jaśmin i cytrusy czytelne, słodycz bez kwaśności niedoparzenia.",
+      "rationale": "Źródło s1 mówi tylko o profilu kwiatowo-cytrusowym; parametry to hipoteza startowa dla jasnego palenia. Stały profil jest domyślnym punktem odniesienia i najłatwiej go zinterpretować.",
+      "experiment": "Zaparz, zapisz smak (kwasowość, słodycz, goryczka, finisz) i, jeśli możliwe, TDS. Kolejne propozycje porównuj z tym wynikiem.",
+      "confidence": "low",
+      "risk": "low",
+      "sourceIds": ["s1"],
+      "waterMl": 300,
+      "ratio": 16,
+      "grinderSetting": "Hipoteza startowa, średnio-drobny: 4",
+      "temperatureC": 94,
+      "bloomEnabled": true,
+      "bloomRatio": 2,
+      "bloomDurationS": 35,
+      "pulseCount": 3,
+      "pulseIntervalS": 30
+    },
+    {
+      "title": "Malejący 96 do 92°C",
+      "variation": "Malejący profil temperatury",
+      "hypothesis": "Wyższa temperatura na starcie wzmocni początkową ekstrakcję, a niższa na końcu złagodzi finisz.",
+      "tasteTarget": "Wyraźniejsza słodycz i kwiaty przy łagodniejszym finiszu.",
+      "rationale": "Hipoteza do kontrolowanego testu, nie sprawdzona receptura. Średnia temperatura (94°C) jak w baseline, ta sama reszta parametrów, zmienia się tylko kolejność temperatur. Różnice między krokami 1-2°C.",
+      "experiment": "Parametry jak w propozycji 1, zmień tylko temperatury. Porównaj finisz i odczuwalną ekstrakcję z baseline.",
+      "confidence": "low",
+      "risk": "low",
+      "sourceIds": ["s1"],
+      "waterMl": 300,
+      "ratio": 16,
+      "grinderSetting": "Hipoteza startowa, średnio-drobny: 4",
+      "temperatureC": 96,
+      "pulseTemperaturesC": [95, 93, 92],
+      "bloomEnabled": true,
+      "bloomRatio": 2,
+      "bloomDurationS": 35,
+      "pulseCount": 3,
+      "pulseIntervalS": 30
+    },
+    {
+      "title": "Rosnący 92 do 96°C",
+      "variation": "Rosnący profil temperatury",
+      "hypothesis": "Niższa temperatura na początku da delikatniejszy start, a wyższa na końcu mocniejszą końcówkę.",
+      "tasteTarget": "Delikatniejsze kwiaty na początku, wyraźniejsze cytrusy na końcu.",
+      "rationale": "Hipoteza eksploracyjna. Średnia 94°C jak w baseline. Większe ryzyko kwaśnej lub niedoparzonej filiżanki, dlatego propozycja po stałym i malejącym.",
+      "experiment": "Parametry jak w propozycji 1, zmień tylko temperatury. Zwróć uwagę na kwasowość i ewentualną kwaśność z niedoparzenia.",
+      "confidence": "low",
+      "risk": "medium",
+      "sourceIds": ["s1"],
+      "waterMl": 300,
+      "ratio": 16,
+      "grinderSetting": "Hipoteza startowa, średnio-drobny: 4",
+      "temperatureC": 92,
+      "pulseTemperaturesC": [93, 95, 96],
+      "bloomEnabled": true,
+      "bloomRatio": 2,
+      "bloomDurationS": 35,
+      "pulseCount": 3,
+      "pulseIntervalS": 30
+    },
+    {
+      "title": "Baseline z drobniejszym przemiałem",
+      "variation": "Zmiana przemiału, stała temperatura",
+      "hypothesis": "Odrobinę drobniejszy przemiał zwiększy ekstrakcję bez zmiany temperatury i może podbić słodycz jasnej kawy.",
+      "tasteTarget": "Pełniejsza słodycz i body przy zachowaniu jaśminu i cytrusów.",
+      "rationale": "Osobny test jednej zmiennej (przemiał) względem baseline. Ryzyko nadekstrakcji i goryczy przy zbyt drobnym przemiale; krok jest mały.",
+      "experiment": "Parametry jak w propozycji 1, ale przemiał o jeden stopień drobniejszy. Oceń goryczkę, wysuszenie i czas przepływu.",
+      "confidence": "low",
+      "risk": "medium",
+      "sourceIds": ["s1"],
+      "waterMl": 300,
+      "ratio": 16,
+      "grinderSetting": "Hipoteza, jeden stopień drobniej niż baseline: 3.5",
+      "temperatureC": 94,
+      "bloomEnabled": true,
+      "bloomRatio": 2,
+      "bloomDurationS": 35,
+      "pulseCount": 3,
+      "pulseIntervalS": 30
+    }
+  ],
+  "agent": {
+    "model": "eval",
+    "workflowVersion": "coffee-agent-workflow-v2"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "coffee": {
+    "name": "Tanzania Bourbon KT423",
+    "roaster": "Paloma",
+    "origin": "Tanzania",
+    "region": "Songwe, Mbozi",
+    "producer": null,
+    "variety": "Bourbon, KT423",
+    "process": "Washed",
+    "roastLevel": "medium",
+    "roastDate": "2026-06-17",
+    "tastingNotes": ["cocoa", "raisins", "cranberry", "orange"],
+    "labelRawText": null,
+    "provenance": {
+      "name": "observed",
+      "roaster": "observed",
+      "origin": "observed",
+      "region": "observed",
+      "variety": "observed",
+      "process": "observed",
+      "roastDate": "observed",
+      "tastingNotes": "observed",
+      "roastLevel": "inferred",
+      "producer": "unknown",
+      "labelRawText": "unknown"
+    }
+  },
+  "waterMl": 300,
+  "tasteGoal": "More sweetness, body and a longer finish; less sourness and wateriness (from feedback on recipe_t2)",
+  "research": {
+    "provider": "raycast-agent",
+    "query": "Paloma Tanzania Songwe Mbozi Bourbon KT423 washed; Fellow Aiden washed coffee recipe; Opus grind for Aiden; brew temperature effect on drip sensory",
+    "summary": "FACTS: the coffee is a washed medium-roast Tanzanian Bourbon/KT423 with cocoa, raisin, cranberry and orange notes (s1). Fellow's washed guide uses ratio 1:16, 35 s bloom and four 30 s pulses (s2); Equator's washed example uses 1:16 with two pulses (s3). Fellow suggests Opus 6.5 as a starting point to dial in by taste (s5). At matched TDS and extraction yield, temperature has little sensory impact; it mainly changes extraction speed (s4). HISTORY: the only rated brew (recipe_t2: ratio 16.5, Opus 6.5, 2 pulses, 94/93.5/93 C, 205 s, rating 3) was sour, watery, short, low in sweetness, which points to under-extraction. recipe_t1 was applied but never rated, so it gives no direction. HYPOTHESES: extraction should rise through a finer grind, a stronger ratio, or a hotter start; each is tested as the single main lever relative to recipe_t2, constant temperature first, then a descending profile (not proven, not transferable from espresso research).",
+    "sources": [
+      {
+        "id": "s1",
+        "url": "https://www.coffeedesk.com/product/Paloma-Tanzania-Sambewe-Washed-Omniroast-250-G",
+        "title": "Paloma Tanzania Sambewe Washed Omniroast 250 g",
+        "snippet": "Listing identifies the coffee as Tanzania, Songwe Mbozi, washed, Bourbon and KT423, medium roast, with cocoa, raisins, cranberry and orange notes."
+      },
+      {
+        "id": "s2",
+        "url": "https://fellowproducts.com/pages/brew-guides/washed-aiden-brew-guide",
+        "title": "Aiden Brew Guide — Washed Coffee",
+        "snippet": "Fellow's washed-coffee Aiden guide uses ratio 1:16, a 1:3 bloom, 35-second bloom for single serve/small batch and four pulses at 30-second intervals."
+      },
+      {
+        "id": "s3",
+        "url": "https://www.equatorcoffees.com/blogs/guides/fellow-aiden",
+        "title": "Fellow Aiden Recipe",
+        "snippet": "A washed-process single-origin Aiden example uses a 1:16 ratio, 35-second bloom and two pulses at 30-second intervals."
+      },
+      {
+        "id": "s4",
+        "url": "https://www.nature.com/articles/s41598-020-73341-4",
+        "title": "Brew temperature, at fixed brew strength and extraction, has little impact on the sensory profile of drip brew coffee",
+        "snippet": "The study found that temperature affects extraction dynamics, but when final TDS and extraction yield were matched, temperature alone had little perceptible sensory impact."
+      },
+      {
+        "id": "s5",
+        "url": "https://help.fellowproducts.com/hc/en-us/articles/29101533994267-How-should-I-dial-in-my-grinder-when-brewing-with-Aiden-Getting-Started-With-Aiden-Pt-3",
+        "title": "How should I dial in your grinder when brewing with Aiden?",
+        "snippet": "Fellow recommends starting an Opus at 6.5 for Aiden single brews of 150–450 ml; it is a starting point to dial in by taste."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "The coffee is a washed, medium-roast Tanzania Bourbon KT423 from Songwe, Mbozi, with cocoa, raisin, cranberry and orange notes.",
+        "sourceIds": ["s1"],
+        "confidence": "medium"
+      },
+      {
+        "claim": "Fellow's washed-coffee reference is ratio 1:16, 35 s bloom and four pulses at 30 s intervals; a washed single-origin example from Equator uses 1:16 with two pulses.",
+        "sourceIds": ["s2", "s3"],
+        "confidence": "medium"
+      },
+      {
+        "claim": "Opus 6.5 is Fellow's starting point for Aiden single brews and is meant to be adjusted by taste.",
+        "sourceIds": ["s5"],
+        "confidence": "high"
+      },
+      {
+        "claim": "Temperature changes extraction speed; at matched TDS and extraction yield its sensory effect is small, so it should be judged together with final extraction.",
+        "sourceIds": ["s4"],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "proposalSummary": "The only rated brew (recipe_t2, rating 3) was sour and watery, so I treat it as under-extracted and dial in from it. Each proposal changes one main lever relative to recipe_t2: a finer grind (A), a stronger ratio (B), then a descending temperature profile at the finer grind (C). Test in the order A, B, C. None repeats recipe_t1 or recipe_t2. recipe_t1 is unrated, so it is not evidence.",
+  "proposals": [
+    {
+      "title": "Tanzania A: finer grind, constant 94 C",
+      "variation": "grind-finer-constant",
+      "hypothesis": "A finer grind (one step from 6.5 to 5.5) raises extraction and fixes the sourness and thin body; constant temperature keeps the result easy to read.",
+      "tasteTarget": "More sweetness (cocoa, raisin), softer cranberry acidity, longer finish.",
+      "rationale": "Feedback on recipe_t2 (sour, watery, short, little sweetness) matches under-extraction. Grind is the strongest extraction lever; ratio, bloom and pulse timing stay as in recipe_t2, and the temperature is constant at about its mean (94 C), as the baseline profile.",
+      "experiment": "Brew with Opus 5.5, ratio 16.5, 2 pulses. Record brew time (recipe_t2: 205 s), taste and, if available, TDS/EY. If it turns bitter or dry, go back to 6.0.",
+      "confidence": "medium",
+      "risk": "low",
+      "sourceIds": ["s2", "s3", "s4", "s5"],
+      "waterMl": 300,
+      "ratio": 16.5,
+      "grinderSetting": "Finer, 5.5",
+      "temperatureC": 94,
+      "pulseTemperaturesC": [94, 94],
+      "bloomEnabled": true,
+      "bloomRatio": 2.5,
+      "bloomDurationS": 35,
+      "pulseCount": 2,
+      "pulseIntervalS": 30
+    },
+    {
+      "title": "Tanzania B: stronger ratio 1:16, same grind",
+      "variation": "ratio-stronger-constant",
+      "hypothesis": "A ratio of 1:16 instead of 1:16.5 gives a more concentrated cup, so it should fix the watery body without touching the grind.",
+      "tasteTarget": "Fuller body and more perceived sweetness while keeping the orange/cranberry brightness.",
+      "rationale": "Recipe_t2 was watery at 1:16.5. 1:16 is Fellow's washed reference (s2, s3). Grind stays at Opus 6.5 and temperature is constant at 94 C, so only strength changes. This tests whether strength alone is enough before making the grind finer.",
+      "experiment": "Brew with Opus 6.5, ratio 16 (18.75 g for 300 ml), 2 pulses, constant 94 C. Compare with A: if B is fuller but still sour, grind is the main lever.",
+      "confidence": "medium",
+      "risk": "low",
+      "sourceIds": ["s2", "s3", "s5"],
+      "waterMl": 300,
+      "ratio": 16,
+      "grinderSetting": "Medium, 6.5",
+      "temperatureC": 94,
+      "pulseTemperaturesC": [94, 94],
+      "bloomEnabled": true,
+      "bloomRatio": 2.5,
+      "bloomDurationS": 35,
+      "pulseCount": 2,
+      "pulseIntervalS": 30
+    },
+    {
+      "title": "Tanzania C: finer grind, descending 95 to 93 C",
+      "variation": "grind-finer-descending",
+      "hypothesis": "With the same finer grind and the same mean temperature as A, a hotter bloom and cooler finish may give stronger early extraction and a gentler end. This is an unproven hypothesis.",
+      "tasteTarget": "Sweeter, rounder cup with a softer finish than A, if the profile order matters.",
+      "rationale": "Per the test order (constant, then descending), run it only after A to compare profiles at a similar mean temperature (94 C). Steps are 1 C. Fellow uses descending profiles in some recipes, but it is not a universal rule, and at matched extraction temperature may change little (s4).",
+      "experiment": "Brew with Opus 5.5, ratio 16.5, 2 pulses: bloom 95 C, pulses 94 C then 93 C. Compare with A by taste and extraction. If there is no difference, keep the constant profile.",
+      "confidence": "low",
+      "risk": "medium",
+      "sourceIds": ["s4", "s5"],
+      "waterMl": 300,
+      "ratio": 16.5,
+      "grinderSetting": "Finer, 5.5",
+      "temperatureC": 95,
+      "pulseTemperaturesC": [94, 93],
+      "bloomEnabled": true,
+      "bloomRatio": 2.5,
+      "bloomDurationS": 35,
+      "pulseCount": 2,
+      "pulseIntervalS": 30
+    }
+  ],
+  "agent": {
+    "model": "eval",
+    "workflowVersion": "coffee-agent-workflow-v1"
+  }
+}

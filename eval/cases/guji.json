@@ -1,0 +1,33 @@
+{
+ "case": "guji",
+ "userRequest": "Zrób mi przepisy na Aiden dla tej kawy, 300 ml.",
+ "coffeeCard": {
+  "name": "Ethiopia Guji",
+  "roaster": "Palarnia XYZ",
+  "origin": "Ethiopia",
+  "region": "Guji",
+  "process": "washed",
+  "roastLevel": "light",
+  "tastingNotes": [
+   "jaśmin",
+   "cytrusy"
+  ]
+ },
+ "historyToolResult": {
+  "coffeeId": null,
+  "matchedBy": "none",
+  "similarCoffees": [],
+  "proposals": [],
+  "runs": [],
+  "unratedApplied": [],
+  "nextStep": "Brak historii tej kawy. Zrób research i diagnozę od zera."
+ },
+ "researchPack": [
+  {
+   "id": "s1",
+   "url": "https://example.com/guji",
+   "title": "Guji brew notes",
+   "snippet": "Floral and citrus profile."
+  }
+ ]
+}

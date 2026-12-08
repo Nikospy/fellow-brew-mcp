@@ -1,0 +1,214 @@
+{
+  "coffee": {
+    "name": "Auchan „Pewni Dobrego” (ciemne palenie)",
+    "roaster": null,
+    "origin": null,
+    "region": null,
+    "producer": null,
+    "variety": null,
+    "process": null,
+    "roastLevel": "dark",
+    "roastDate": null,
+    "tastingNotes": [],
+    "labelRawText": null,
+    "provenance": {
+      "name": "observed",
+      "roastLevel": "observed",
+      "roaster": "unknown",
+      "origin": "unknown",
+      "region": "unknown",
+      "producer": "unknown",
+      "variety": "unknown",
+      "process": "unknown",
+      "roastDate": "unknown",
+      "tastingNotes": "unknown"
+    }
+  },
+  "waterMl": 300,
+  "research": {
+    "provider": "raycast-agent",
+    "query": "Fellow Aiden dark roast pour over: water temperature, grind, bloom and pulse settings",
+    "summary": "Fakty ze źródeł: dla ciemnych palen zgodnie zaleca się niższą temperaturę (ok. 80–91°C, najczęściej 85–90°C) i grubszy przemiał, bo kruche, porowate ziarno ekstrahuje szybko i przy gorącej wodzie daje gorycz/popiół. Społeczność Aiden podaje profil single serve 1:16, bloom 1:2 przez 35 s w 88°C, pulsy 85/85/82°C co 20 s, a dla oleistych ziaren dłuższy bloom (45–50 s) i większy odstęp pulsów (35 s). Jedno źródło (r/FellowProducts) opisuje malejący profil jako mocniejszą ekstrakcję początkową; to opinia, nie dowód. Brak źródeł o samej tej kawie (nieznane pochodzenie, wypał, odmiana), więc propozycje to hipotezy do testu.",
+    "sources": [
+      {
+        "id": "s1",
+        "url": "https://www.reddit.com/r/FellowProducts/comments/1gnm15e/aiden_with_dark_roasts/",
+        "title": "Aiden with dark roasts — r/FellowProducts",
+        "snippet": "Single Serve: ratio 1:16, bloom ratio 1:2, bloom 35 s at 190°F (88°C), pulses 185/185/180°F (85/85/82°C), 20 s between pulses, 3 pulses. „Lowering the water temperature had the most impact.”"
+      },
+      {
+        "id": "s2",
+        "url": "https://coffee-guide.jp/en/brewing/coffee-water-temperature-effect-guide",
+        "title": "How Water Temperature Affects Coffee Flavor",
+        "snippet": "Dark roast target 86–91°C: darker roasts’ cellular structure breaks down and extracts easier; lower temps prevent harsh, tobacco-like bitterness and draw out chocolate/body."
+      },
+      {
+        "id": "s3",
+        "url": "https://www.brewmance.fr/en/guide/coffee-temperature-extraction-guide/",
+        "title": "Coffee Temperature & Extraction Guide",
+        "snippet": "Dark roasts are brittle, porous, highly soluble; hot water → ashy, acrid cup. Drop to 88–92°C; over-extraction fixes: coarser grind, lower temp, shorter contact time."
+      },
+      {
+        "id": "s4",
+        "url": "https://gota.cafe/en/recipes/v60-02/v60-dark-roast-low-temp",
+        "title": "Dark Roast Low-Temp V60",
+        "snippet": "85°C, coarse grind, few large pours minimize agitation; standard 92–96°C over-extracts dark roasts into bitter/ashy; low temp + coarse grind keeps chocolatey sweetness."
+      },
+      {
+        "id": "s5",
+        "url": "https://letter.coffee/p/dark-roasts-on-pour-over/",
+        "title": "Brewing Dark Roasts on Pour Over",
+        "snippet": "Go below 85°C, sometimes 80°C; grind coarse like French press; little bloom (~30 s) needed; minimal agitation to keep light body and avoid over-extraction."
+      },
+      {
+        "id": "s6",
+        "url": "https://www.reddit.com/r/FellowProducts/comments/1iolar7/aiden_brew_profile_advice/",
+        "title": "Aiden Brew Profile Advice",
+        "snippet": "Dark roast + oily surface: brittle structure extracts faster → lower brew temp; extend bloom 45→50 s for CO₂ release; increase pulse spacing 30→35 s because oily beans drain slower."
+      },
+      {
+        "id": "s7",
+        "url": "https://www.reddit.com/r/FellowProducts/comments/1giku2q/aiden_guided_brewguide/lv60wop/",
+        "title": "Aiden Guided Brew…Guide?",
+        "snippet": "Higher initial temperature, lower finish: increases early extraction, pulls robust flavors and oils — great for dark roasts with complex body."
+      },
+      {
+        "id": "s8",
+        "url": "https://note.com/n_heavy_k/n/na5756effcbe2?hl=en",
+        "title": "How should I brew beans that are too bitter?",
+        "snippet": "Dark roast: brew below 90°C, ideally ~80–85°C; slightly shorter total brew time (2–3 min) to balance bitterness."
+      },
+      {
+        "id": "s9",
+        "url": "https://fellowproducts.com/pages/brew-guides/washed-aiden-brew-guide",
+        "title": "Fellow Aiden Brew Guide",
+        "snippet": "Referencja do struktury profilu Aiden: bloom + sekwencja pulsów z osobnymi temperaturami dla single serve i batch."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "Ciemne palenie ekstrahuje szybciej (kruche, porowate, dobrze rozpuszczalne ziarno); gorąca woda (92–96°C) daje gorzki, popielaty napar.",
+        "sourceIds": ["s2", "s3", "s4"],
+        "confidence": "high"
+      },
+      {
+        "claim": "Zalecany zakres temperatury dla ciemnego palenia to ok. 80–91°C; źródła różnią się (s2: 86–91, s3: 88–92, s4: 85, s5: poniżej 85, s8: 80–85).",
+        "sourceIds": ["s2", "s3", "s4", "s5", "s8"],
+        "confidence": "medium"
+      },
+      {
+        "claim": "Przy gorzkim, przeekstrahowanym naparze ciemnych palen zalecany jest grubszy przemiał i minimalne mieszanie; bloom może być krótki (ok. 30 s).",
+        "sourceIds": ["s3", "s4", "s5"],
+        "confidence": "medium"
+      },
+      {
+        "claim": "Profil Aiden single serve dla ciemnych palen od użytkownika: 1:16, bloom 1:2 przez 35 s w 88°C, pulsy 85/85/82°C, 20 s odstępu, 3 pulsy; autor wskazuje obniżenie temperatury jako największy efekt (opinia jednego użytkownika).",
+        "sourceIds": ["s1"],
+        "confidence": "low"
+      },
+      {
+        "claim": "Dla oleistych ciemnych ziaren użytkownik Aiden proponuje dłuższy bloom (45–50 s) i większy odstęp pulsów (35 s), bo woda wolniej przepływa.",
+        "sourceIds": ["s6"],
+        "confidence": "low"
+      },
+      {
+        "claim": "Malejący profil temperatury (wyższa na początku, niższa na końcu) jest opisywany w społeczności jako dobry dla ciemnych palen i body; to opinia bez pomiarów.",
+        "sourceIds": ["s7"],
+        "confidence": "low"
+      },
+      {
+        "claim": "Aiden pozwala ustawić osobne temperatury bloom i kolejnych pulsów.",
+        "sourceIds": ["s9"],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "proposalSummary": "Brak historii tej kawy i brak danych o pochodzeniu, więc zaczynam od stałego baseline'u dla ciemnego palenia (88°C, ratio 1:16, gruby przemiał), a kolejne propozycje zmieniają po jednej głównej zmiennej: poziom temperatury (85°C), kierunek temperatury (malejący przy tej samej średniej 88°C) i parametry dla oleistych ziaren (dłuższy bloom, większy odstęp pulsów). Rosnący i naprzemienny profil pomijam: dla ciemnego palenia mają największe ryzyko gorzkiej lub niedoparzonej filiżanki i brak dowodów; wchodzą dopiero po wyniku pierwszych testów. Wartość przemiału Opus 2 jest punktem startowym (hipoteza), bo żadne źródło nie podaje ustawienia dla tej kawy; skoryguj ją po pierwszej filiżance, utrzymując ją identyczną w propozycjach 1-3. Doza: 300 ml przy 1:16 to ok. 18,75 g kawy. Kolejność testów: 1, 3, 2, 4 lub według odczuć po pierwszym parzeniu; zapisuj temperatury, czas, przemiał, ratio, feedback i TDS/EY, jeśli dostępne.",
+  "proposals": [
+    {
+      "title": "Baseline: stały 88°C, gruby przemiał",
+      "variation": "Profil stały 88°C",
+      "hypothesis": "Stała 88°C przy grubym przemiale ogranicza gorycz i popiół typowe dla ciemnego palenia, a daje czysty punkt odniesienia do porównań.",
+      "tasteTarget": "Czekolada, pełne body, bez popiołu i ostrej goryczy.",
+      "rationale": "Źródła zgodnie zalecają dla ciemnych palen 86–92°C i grubszy przemiał (s2, s3, s4). Stały profil jest najłatwiejszy do interpretacji i jest domyślnym baseline'em; na nim opierają się pozostałe testy.",
+      "experiment": "Bloom 35 s (1:2), 3 pulsy co 30 s, wszystko 88°C. Przemiał Opus 2 jako punkt startowy; po parzeniu oceń gorycz/kwasowość i zanotuj ją.",
+      "confidence": "medium",
+      "risk": "low",
+      "sourceIds": ["s2", "s3", "s4", "s5"],
+      "waterMl": 300,
+      "ratio": 16,
+      "grinderSetting": "Gruby, punkt startowy do korekty: 6",
+      "temperatureC": 88,
+      "bloomEnabled": true,
+      "bloomRatio": 2,
+      "bloomDurationS": 35,
+      "pulseCount": 3,
+      "pulseIntervalS": 30
+    },
+    {
+      "title": "Malejący 90→86°C, średnia 88°C",
+      "variation": "Profil malejący",
+      "hypothesis": "Wyższa temperatura na starcie wyciągnie więcej body i olejów, a niższa końcówka ograniczy gorycz, przy tej samej średniej co baseline.",
+      "tasteTarget": "Gęstsze body i słodycz czekolady z łagodniejszym finiszem niż baseline.",
+      "rationale": "s7 opisuje malejący profil jako dobry dla ciemnych palen (opinia, niski poziom dowodów). Średnia 88°C taka jak w propozycji 1 pozwala porównać samą kolejność temperatur; różnice 1-2°C między pulsami wg zasad eksperymentowania.",
+      "experiment": "Ten sam przemiał, ratio i czasy co w propozycji 1. Bloom 90°C, pulsy 89/87/86°C. Porównaj z baseline'em: zmieniona jest tylko kolejność temperatur.",
+      "confidence": "low",
+      "risk": "medium",
+      "sourceIds": ["s7", "s1", "s9"],
+      "waterMl": 300,
+      "ratio": 16,
+      "grinderSetting": "Gruby, punkt startowy do korekty: 6",
+      "temperatureC": 90,
+      "pulseTemperaturesC": [89, 87, 86],
+      "bloomEnabled": true,
+      "bloomRatio": 2,
+      "bloomDurationS": 35,
+      "pulseCount": 3,
+      "pulseIntervalS": 30
+    },
+    {
+      "title": "Niższy poziom: stały 85°C",
+      "variation": "Profil stały 85°C",
+      "hypothesis": "Obniżenie temperatury do 85°C dodatkowo zredukuje gorycz i popiół kosztem możliwego spadku ekstrakcji (płaskość, kwaśność).",
+      "tasteTarget": "Łagodna, słodka czekolada, lekkie body, minimum goryczy.",
+      "rationale": "s1, s4, s5 i s8 wskazują 80–85°C jako skuteczne dla ciemnych palen, a s1 mówi, że obniżenie temperatury miało największy efekt. Zmieniam tylko poziom temperatury względem baseline'u; ryzyko niedoparzenia rośnie.",
+      "experiment": "Ten sam przemiał, ratio i czasy co w propozycji 1, bloom i pulsy 85°C. Jeśli filiżanka jest płaska lub kwaśna, wróć do 88°C albo drobniej zmiel; jeśli nadal gorzka, rozważ 82°C.",
+      "confidence": "medium",
+      "risk": "medium",
+      "sourceIds": ["s1", "s4", "s5", "s8"],
+      "waterMl": 300,
+      "ratio": 16,
+      "grinderSetting": "Gruby, punkt startowy do korekty: 6",
+      "temperatureC": 85,
+      "bloomEnabled": true,
+      "bloomRatio": 2,
+      "bloomDurationS": 35,
+      "pulseCount": 3,
+      "pulseIntervalS": 30
+    },
+    {
+      "title": "Oleiste ziarno: dłuższy bloom i odstęp",
+      "variation": "Bloom 45 s, odstęp 35 s",
+      "hypothesis": "Jeśli ziarno jest oleiste, dłuższy bloom i większy odstęp pulsów poprawią odgazowanie i drenaż, co zmniejszy nierównomierną ekstrakcję.",
+      "tasteTarget": "Czystsza, bardziej zbalansowana filiżanka bez ostrej goryczy.",
+      "rationale": "s6 sugeruje wydłużenie bloom (45–50 s) i odstępu pulsów (30→35 s) dla oleistych ciemnych ziaren. To jedyna zmiana względem baseline'u (88°C stałe). Nie wiem, czy to ziarno jest oleiste; propozycja warunkowa po obejrzeniu ziaren.",
+      "experiment": "Ten sam przemiał i ratio co w propozycji 1, 88°C stałe, bloom 45 s, 3 pulsy co 35 s. Wykonaj, jeśli ziarna mają błyszczącą, oleistą powierzchnię lub woda wolno spływa.",
+      "confidence": "low",
+      "risk": "low",
+      "sourceIds": ["s6", "s5"],
+      "waterMl": 300,
+      "ratio": 16,
+      "grinderSetting": "Gruby, punkt startowy do korekty: 6",
+      "temperatureC": 88,
+      "bloomEnabled": true,
+      "bloomRatio": 2,
+      "bloomDurationS": 45,
+      "pulseCount": 3,
+      "pulseIntervalS": 35
+    }
+  ],
+  "agent": {
+    "model": "eval",
+    "workflowVersion": "coffee-agent-workflow-v2"
+  }
+}

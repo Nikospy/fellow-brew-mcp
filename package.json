@@ -1,0 +1,40 @@
+{
+  "name": "fellow-brew-mcp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "npm run build:ui && wrangler deploy",
+    "typecheck": "tsc --noEmit && npm run typecheck:ui",
+    "test": "node --experimental-strip-types --test test/**/*.test.ts",
+    "instructions:sync": "node scripts/sync-instructions.mjs",
+    "eval:score": "node --experimental-strip-types eval/score-db.ts",
+    "build:ui": "vite build",
+    "build": "npm run build:ui",
+    "typecheck:ui": "tsc -p tsconfig.ui.json --noEmit",
+    "test:e2e": "npm run build:ui && RUN_E2E=1 node --experimental-strip-types --test test/e2e/*.test.mts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.1.0",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "agents": "*",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260821.0",
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "playwright": "^1.50.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.0.0",
+    "vite-plugin-singlefile": "^2.0.0",
+    "wrangler": "^4.61.1"
+  },
+  "version": "0.5.0",
+  "description": "MCP server for Fellow Aiden: coffee recipe experiments, dial-in history and taste feedback, with interactive MCP Apps views."
+}

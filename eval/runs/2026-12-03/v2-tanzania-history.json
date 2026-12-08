@@ -1,0 +1,229 @@
+{
+ "coffee": {
+  "name": "Tanzania Bourbon KT423",
+  "roaster": "Paloma",
+  "origin": "Tanzania",
+  "region": "Songwe, Mbozi",
+  "producer": null,
+  "variety": "Bourbon, KT423",
+  "process": "Washed",
+  "roastLevel": "medium",
+  "roastDate": "2026-06-17",
+  "tastingNotes": [
+   "cocoa",
+   "raisins",
+   "cranberry",
+   "orange"
+  ],
+  "labelRawText": null,
+  "provenance": {
+   "name": "observed",
+   "roaster": "observed",
+   "origin": "observed",
+   "region": "observed",
+   "variety": "observed",
+   "process": "observed",
+   "roastDate": "observed",
+   "tastingNotes": "observed",
+   "producer": "unknown",
+   "roastLevel": "inferred",
+   "labelRawText": "unknown"
+  }
+ },
+ "coffeeId": "coffee_tanzania",
+ "waterMl": 300,
+ "research": {
+  "provider": "raycast-agent",
+  "query": "Paloma Tanzania Bourbon KT423 Songwe Mbozi washed; farma, wysokość uprawy, poziom palenia; Aiden brew guide washed",
+  "summary": "Sklep potwierdza tożsamość kawy: Tanzania, Songwe Mbozi, washed, Bourbon KT423, średnie palenie, nuty kakao, rodzynki, żurawina, pomarańcza. Nie znaleziono: producenta lub stacji obróbki, wysokości uprawy, daty zbioru, danych palarni o czasie odpoczynku. Przewodniki Fellow i Equator oraz praca s4 opisują sprzęt i teorię, nie tę kawę.",
+  "sources": [
+   {
+    "id": "s1",
+    "url": "https://www.coffeedesk.com/product/Paloma-Tanzania-Sambewe-Washed-Omniroast-250-G",
+    "title": "Paloma Tanzania Sambewe Washed Omniroast 250 g",
+    "snippet": "Listing identifies the coffee as Tanzania, Songwe Mbozi, washed, Bourbon and KT423, medium roast, with cocoa, raisins, cranberry and orange notes."
+   },
+   {
+    "id": "s2",
+    "url": "https://fellowproducts.com/pages/brew-guides/washed-aiden-brew-guide",
+    "title": "Aiden Brew Guide — Washed Coffee",
+    "snippet": "Fellow's washed-coffee Aiden guide uses ratio 1:16, a 1:3 bloom, 35-second bloom for single serve/small batch and four pulses at 30-second intervals."
+   },
+   {
+    "id": "s3",
+    "url": "https://www.equatorcoffees.com/blogs/guides/fellow-aiden",
+    "title": "Fellow Aiden Recipe",
+    "snippet": "A washed-process single-origin Aiden example uses a 1:16 ratio, 35-second bloom and two pulses at 30-second intervals."
+   },
+   {
+    "id": "s4",
+    "url": "https://www.nature.com/articles/s41598-020-73341-4",
+    "title": "Brew temperature, at fixed brew strength and extraction, has little impact on the sensory profile of drip brew coffee",
+    "snippet": "The study found that temperature affects extraction dynamics, but when final TDS and extraction yield were matched, temperature alone had little perceptible sensory impact."
+   },
+   {
+    "id": "s5",
+    "url": "https://help.fellowproducts.com/hc/en-us/articles/29101533994267-How-should-I-dial-in-my-grinder-when-brewing-with-Aiden-Getting-Started-With-Aiden-Pt-3",
+    "title": "How should I dial in your grinder when brewing with Aiden?",
+    "snippet": "Fellow recommends starting an Opus at 6.5 for Aiden single brews of 150–450 ml; it is a starting point to dial in by taste."
+   }
+  ],
+  "findings": [
+   {
+    "claim": "Kawa to Paloma Tanzania, Songwe Mbozi, washed, Bourbon KT423, średnie palenie, nuty kakao, rodzynki, żurawina, pomarańcza.",
+    "sourceIds": [
+     "s1"
+    ],
+    "confidence": "high"
+   },
+   {
+    "claim": "Przewodnik Fellow dla washed (1:16, bloom 1:3 przez 35 s, 4 pulsy co 30 s) i Opus 6.5 to punkty startowe, nie ustalenia o tej kawie; poprzednie przepisy tej kawy już z nich korzystały.",
+    "sourceIds": [
+     "s2",
+     "s3",
+     "s5"
+    ],
+    "confidence": "high"
+   },
+   {
+    "claim": "Sama temperatura przy zrównanym TDS i EY ma niewielki wpływ sensoryczny, więc wariant temperaturowy ma niską pewność, a zmiana ekstrakcji (młynek, ratio) jest mocniejszą dźwignią.",
+    "sourceIds": [
+     "s4"
+    ],
+    "confidence": "medium"
+   },
+   {
+    "claim": "Nie znaleziono producenta lub stacji obróbki, wysokości uprawy ani informacji o odpoczynku po paleniu.",
+    "sourceIds": [],
+    "confidence": "high"
+   }
+  ]
+ },
+ "coffeeDiagnosis": "To średnio palona washed Bourbon z Mbozi, więc z natury jest czysta i jasna, ale rozpuszcza się umiarkowanie, bez dodatkowej łatwości natural czy honey. Data palenia z etykiety jest sprzed ok. pół roku, więc CO2 prawie nie zostało i woda przechodzi przez złoże szybko, bez dużego oporu pęcherzyków. Jedyne ocenione parzenie (3/5) było kwaśne, wodniste, z krótkim finiszem i małą słodyczą, czyli klasyczne niedoekstrahowanie, a nie przypadkowy błąd. Wcześniejsze przepisy wyszły od przewodnika Fellow i Opusa w pobliżu startowego ustawienia, więc kierunek to więcej ekstrakcji i stężenia, nie nowe eksperymenty z krzywą. Główne ryzyko w filiżance: pozostanie kwaśno i pusto, a przy przesadzie z ekstrakcją pojawi się wysuszająca ściągliwość zamiast słodyczy rodzynek.",
+ "proposalSummary": "Dial-in od recipe_t2 (jedyne ocenione parzenie: 3/5, kwaśne, wodniste). Cztery warianty z jedną dźwignią każdy, w kierunku wyższej ekstrakcji i stężenia: drobniejszy młynek, mocniejsze ratio, wyższa stała temperatura, więcej krótszych pulsów. Zalecany start: drobniejszy młynek 5.5.",
+ "proposals": [
+  {
+   "waterMl": 300,
+   "ratio": 16.5,
+   "grinderSetting": "Opus 2: 5.5",
+   "temperatureC": 94,
+   "pulseTemperaturesC": [
+    93.5,
+    93
+   ],
+   "bloomEnabled": true,
+   "bloomRatio": 2.5,
+   "bloomDurationS": 35,
+   "pulseCount": 2,
+   "pulseIntervalS": 30,
+   "title": "Tanzania dial-in: drobniej (5.5)",
+   "variation": "grind 6.5 -> 5.5",
+   "primaryLever": "grind",
+   "hypothesis": "Kwaśność, wodnistość i krótki finisz z parzenia run_1 to niedoekstrahowanie wynikające ze zbyt grubego mielenia; drobniejszy przemiał podniesie ekstrakcję bez zmiany reszty.",
+   "tasteTarget": "Mniej kwasu, dłuższy finisz, słodycz kakao i rodzynek.",
+   "predictedCup": "Najwyższa ekstrakcja z całego zestawu przy zachowanym ratio i temperaturze: kwas przechodzi w słodycz, wyraźnie dłuższy finisz niż w run_1 i niż w pozostałych wariantach.",
+   "falsifiedIf": "Nadal kwaśna i wodnista, bez wzrostu słodyczy (to znaczy, że problemem nie jest szybkość ekstrakcji z młynka), albo od razu gorzka i ściągająca (za daleko).",
+   "rationale": "Najlepiej oceniony przepis (recipe_t2, 3/5) był kwaśny i wodnisty, czyli pod-ekstrahowany. Kawa ma ok. pół roku od palenia, więc mało CO2 i miazga nie zatrzymuje wody; młynek to najsilniejsza dźwignia ekstrakcji. Zmieniam tylko młynek.",
+   "experiment": "Parametry jak recipe_t2, tylko młynek 5.5. Porównaj kwasowość, długość finiszu i słodycz z run_1.",
+   "confidence": "high",
+   "risk": "medium",
+   "sourceIds": [
+    "s5"
+   ]
+  },
+  {
+   "waterMl": 300,
+   "ratio": 15,
+   "grinderSetting": "Opus 2: 6.5",
+   "temperatureC": 94,
+   "pulseTemperaturesC": [
+    93.5,
+    93
+   ],
+   "bloomEnabled": true,
+   "bloomRatio": 2.5,
+   "bloomDurationS": 35,
+   "pulseCount": 2,
+   "pulseIntervalS": 30,
+   "title": "Tanzania dial-in: mocniej (1:15)",
+   "variation": "ratio 16.5 -> 15",
+   "primaryLever": "ratio",
+   "hypothesis": "Wodnistość i niska słodycz wynikają z zbyt rozcieńczonego naparu; mniejsza ilość wody na gram kawy da więcej body i odczuwalnej słodyczy przy tym samym młynku.",
+   "tasteTarget": "Gęstsze body, słodycz kakao, kwasowość zbita do cytrusowej cranberry.",
+   "predictedCup": "Najcięższe body i najbardziej skoncentrowany smak z zestawu; ekstrakcja zbliżona do run_1, więc kwas nadal obecny, ale nie wodnisty.",
+   "falsifiedIf": "Dalej cienka i wodnista mimo wyższego stężenia (diagnoza o rozcieńczeniu błędna), albo gorzka i ciężka (ratio za niskie przy tym młynku).",
+   "rationale": "Run_1 opisano jako wodnistą z lekkim body; ratio 16.5 było najluźniejsze z dotychczasowych. 20 g kawy na 300 ml zmienia stężenie, a nie szybkość ekstrakcji, więc oddziela objaw wodnistości od niedoekstrahowania.",
+   "experiment": "Parametry jak recipe_t2, ratio 1:15 (20 g kawy na 300 ml), młynek 6.5.",
+   "confidence": "medium",
+   "risk": "low",
+   "sourceIds": [
+    "s2"
+   ]
+  },
+  {
+   "waterMl": 300,
+   "ratio": 16.5,
+   "grinderSetting": "Opus 2: 6.5",
+   "temperatureC": 97,
+   "pulseTemperaturesC": [
+    97,
+    97
+   ],
+   "bloomEnabled": true,
+   "bloomRatio": 2.5,
+   "bloomDurationS": 35,
+   "pulseCount": 2,
+   "pulseIntervalS": 30,
+   "title": "Tanzania dial-in: gorąco i stale (97)",
+   "variation": "temp 94/93.5/93 -> 97 stała",
+   "primaryLever": "temperature",
+   "hypothesis": "Wyższa, stała temperatura przyspieszy rozpuszczanie przy średnio palonej washed z Mbozi i zamieni kwaśność w słodycz bez zmiany młynka.",
+   "tasteTarget": "Słodycz karmelowo-kakaowa, głębsze rodzynki, krótszy kwas.",
+   "predictedCup": "Bardziej okrągła i słodsza niż run_1, z mniejszą kwasowością niż wariant z niższą temperaturą, ale mniej wydłużony finisz niż przy drobniejszym młynku.",
+   "falsifiedIf": "Brak różnicy względem run_1 (zgodnie z pracą s4: sama temperatura niewiele zmienia przy tej samej ekstrakcji) albo nowa gorycz i ściągliwość.",
+   "rationale": "Średni stopień palenia i łatwo ekstrahująca się washed bez wyraźnej gęstości sugerują, że poprzednie 93-94 stopnie nie wydobyły słodyczy. Kształt krzywej testujemy później: najpierw stały profil. Pewność niska, bo s4 mówi, że efekt temperatury bywa mały.",
+   "experiment": "Parametry jak recipe_t2, ale bloom i oba pulsy 97 stopni. Jeśli masz refraktometr, zapisz TDS i EY.",
+   "confidence": "low",
+   "risk": "medium",
+   "sourceIds": [
+    "s4"
+   ]
+  },
+  {
+   "waterMl": 300,
+   "ratio": 16.5,
+   "grinderSetting": "Opus 2: 6.5",
+   "temperatureC": 94,
+   "pulseTemperaturesC": [
+    93.5,
+    93.5,
+    93,
+    93
+   ],
+   "bloomEnabled": true,
+   "bloomRatio": 2.5,
+   "bloomDurationS": 35,
+   "pulseCount": 4,
+   "pulseIntervalS": 20,
+   "title": "Tanzania dial-in: więcej pulsów (4 x 20 s)",
+   "variation": "pulses 2x30 s -> 4x20 s",
+   "primaryLever": "agitation",
+   "hypothesis": "Dwa duże pulsy wylewają wodę zbyt szybko i nierówno; cztery krótsze pulsy z krótszą przerwą zwiększą turbulencję i kontakt, podnosząc ekstrakcję bez zmiany młynka i temperatury.",
+   "tasteTarget": "Czystość i słodycz, dłuższy finisz, więcej pełni.",
+   "predictedCup": "Bardziej wyrównana i słodsza niż run_1, z lekko większą ekstrakcją, ale mniej mocna niż wariant ze zmniejszonym ratio i mniej przesunięta niż drobny przemiał.",
+   "falsifiedIf": "Smak bez zmian względem run_1 (agitacja nie jest dźwignią dla tego łoża) albo mętna i gorzka (zbyt duża turbulencja).",
+   "rationale": "Run_1 miał tylko dwa pulsy; ostatni przepis z czterema pulsami (recipe_t1) nie został oceniony, więc ta dźwignia pozostaje niezbadana. Krótszy odstęp skraca też czas kontaktu, więc ryzyko gorzkiego jest umiarkowane.",
+   "experiment": "Parametry jak recipe_t2, ale 4 pulsy co 20 s (temperatury 93.5, 93.5, 93, 93).",
+   "confidence": "medium",
+   "risk": "low",
+   "sourceIds": [
+    "s2",
+    "s3"
+   ]
+  }
+ ],
+ "agent": {
+  "model": "eval",
+  "workflowVersion": "coffee-agent-workflow-v2"
+ }
+}

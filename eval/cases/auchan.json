@@ -1,0 +1,74 @@
+{
+ "case": "auchan",
+ "userRequest": "Zrób mi przepisy na Aiden dla tej kawy, 300 ml.",
+ "coffeeCard": {
+  "name": "Auchan „Pewni Dobrego” (ciemne palenie)",
+  "roastLevel": "dark",
+  "tastingNotes": []
+ },
+ "historyToolResult": {
+  "coffeeId": null,
+  "matchedBy": "none",
+  "similarCoffees": [],
+  "proposals": [],
+  "runs": [],
+  "unratedApplied": [],
+  "nextStep": "Brak historii tej kawy. Zrób research i diagnozę od zera."
+ },
+ "researchPack": [
+  {
+   "id": "s1",
+   "url": "https://www.reddit.com/r/FellowProducts/comments/1gnm15e/aiden_with_dark_roasts/",
+   "title": "Aiden with dark roasts — r/FellowProducts",
+   "snippet": "Single Serve: ratio 1:16, bloom ratio 1:2, bloom 35 s at 190°F (88°C), pulses 185/185/180°F (85/85/82°C), 20 s between pulses, 3 pulses. „Lowering the water temperature had the most impact.”"
+  },
+  {
+   "id": "s2",
+   "url": "https://coffee-guide.jp/en/brewing/coffee-water-temperature-effect-guide",
+   "title": "How Water Temperature Affects Coffee Flavor",
+   "snippet": "Dark roast target 86–91°C: darker roasts’ cellular structure breaks down and extracts easier; lower temps prevent harsh, tobacco-like bitterness and draw out chocolate/body."
+  },
+  {
+   "id": "s3",
+   "url": "https://www.brewmance.fr/en/guide/coffee-temperature-extraction-guide/",
+   "title": "Coffee Temperature & Extraction Guide",
+   "snippet": "Dark roasts are brittle, porous, highly soluble; hot water → ashy, acrid cup. Drop to 88–92°C; over-extraction fixes: coarser grind, lower temp, shorter contact time."
+  },
+  {
+   "id": "s4",
+   "url": "https://gota.cafe/en/recipes/v60-02/v60-dark-roast-low-temp",
+   "title": "Dark Roast Low-Temp V60",
+   "snippet": "85°C, coarse grind, few large pours minimize agitation; standard 92–96°C over-extracts dark roasts into bitter/ashy; low temp + coarse grind keeps chocolatey sweetness."
+  },
+  {
+   "id": "s5",
+   "url": "https://letter.coffee/p/dark-roasts-on-pour-over/",
+   "title": "Brewing Dark Roasts on Pour Over",
+   "snippet": "Go below 85°C, sometimes 80°C; grind coarse like French press; little bloom (~30 s) needed; minimal agitation to keep light body and avoid over-extraction."
+  },
+  {
+   "id": "s6",
+   "url": "https://www.reddit.com/r/FellowProducts/comments/1iolar7/aiden_brew_profile_advice/",
+   "title": "Aiden Brew Profile Advice",
+   "snippet": "Dark roast + oily surface: brittle structure extracts faster → lower brew temp; extend bloom 45→50 s for CO₂ release; increase pulse spacing 30→35 s because oily beans drain slower."
+  },
+  {
+   "id": "s7",
+   "url": "https://www.reddit.com/r/FellowProducts/comments/1giku2q/aiden_guided_brewguide/lv60wop/",
+   "title": "Aiden Guided Brew…Guide?",
+   "snippet": "Higher initial temperature, lower finish: increases early extraction, pulls robust flavors and oils — great for dark roasts with complex body."
+  },
+  {
+   "id": "s8",
+   "url": "https://note.com/n_heavy_k/n/na5756effcbe2?hl=en",
+   "title": "How should I brew beans that are too bitter?",
+   "snippet": "Dark roast: brew below 90°C, ideally ~80–85°C; slightly shorter total brew time (2–3 min) to balance bitterness."
+  },
+  {
+   "id": "s9",
+   "url": "https://fellowproducts.com/pages/brew-guides/washed-aiden-brew-guide",
+   "title": "Fellow Aiden Brew Guide",
+   "snippet": "Referencja do struktury profilu Aiden: bloom + sekwencja pulsów z osobnymi temperaturami dla single serve i batch."
+  }
+ ]
+}

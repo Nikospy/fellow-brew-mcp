@@ -53,27 +53,28 @@ if (!process.env.RUN_E2E) {
   }
 
   describe("brew card view", () => {
-    it("renders stats, lever, hypothesis and actions", async () => {
+    it("renders the label header, stats, pour plan and actions", async () => {
       const { page, context, errors } = await render(brewCard);
       await page.waitForSelector(".brew-card");
+      assert.match(await page.textContent(".spec")!, /Guji Ethiopia/);
       assert.match(await page.textContent(".card-title")!, /Grind finer/);
-      assert.match(await page.textContent(".card-kicker")!, /Guji Ethiopia/);
-      assert.match(await page.textContent(".chip-lever")!, /Grind/);
+      assert.match(await page.textContent(".stamp")!, /grind/);
       const stats = await page.textContent(".brew-stats");
       assert.match(stats!, /18/);
       assert.match(stats!, /300/);
-      assert.match(await page.textContent(".timeline")!, /Bloom 30s/);
+      // bloom = 18 g × 2.5 = 45 ml; the other 255 ml is split across two pulses
+      assert.match(await page.textContent(".brew-bar")!, /Bloom45 mlP1128 mlP2128 ml/);
+      assert.match(await page.textContent(".bar-time")!, /0:00.*0:30.*1:15/);
       assert.match(await page.textContent(".section-falsify")!, /drying and bitter/);
-      assert.ok(await page.isVisible("text=Copy recipe"));
+      assert.ok(await page.isVisible("text=Send to Aiden"));
       assert.deepEqual(errors, []);
       await context.close();
     });
-    it("expands parameter details on demand", async () => {
-      const { page, context } = await render(brewCard);
+    it("an applied recipe offers logging a brew instead of sending", async () => {
+      const { page, context } = await render({ ...brewCard, recipe: { ...brewCard.recipe, status: "applied", brewRuns: 2 } });
       await page.waitForSelector(".brew-card");
-      assert.equal(await page.isVisible(".params-list"), false);
-      await page.click(".link-btn");
-      assert.match(await page.textContent(".params-list")!, /Pulse temps/);
+      assert.equal(await page.isVisible("text=Send to Aiden"), false);
+      assert.match(await page.textContent(".banner-ok")!, /2 brews logged/);
       await context.close();
     });
   });
@@ -82,13 +83,15 @@ if (!process.env.RUN_E2E) {
     it("renders runs, ratings, adjustment and the dial-in trend", async () => {
       const { page, context, errors } = await render(coffeeHistory);
       await page.waitForSelector(".run-list");
-      assert.match(await page.textContent(".card-title")!, /Guji Ethiopia/);
-      assert.match(await page.textContent(".banner-warn")!, /not yet rated/);
-      assert.ok(await page.isVisible(".trend-svg"), "grinder trend chart should render");
+      assert.match(await page.textContent(".spec")!, /Guji Ethiopia/);
+      assert.match(await page.textContent(".stamp-value")!, /3\.5\/5/, "average of 5,4,2,3");
+      assert.equal(await page.locator(".banner-warn").count(), 0);
+      assert.ok(await page.locator(".cup").count() >= 4, "cup grid from feedback");
+      assert.ok(await page.isVisible(".dial-svg"), "dial-in chart should render");
+      assert.match(await page.textContent(".run-list")!, /grind 4\.4 · 168s · 18g : 300ml/, "row fields from the snake_case D1 row");
       const runs = await page.textContent(".run-list");
       assert.match(runs!, /Sweet, juicy/);
-      assert.match(runs!, /suggested: grind 4\.5/);
-      assert.ok(await page.isVisible(".stars"));
+      assert.match(runs!, /→ grind 5\.4/);
       await page.click("role=tab[name*='Recipes']");
       assert.match(await page.textContent(".run-list")!, /Baseline/);
       assert.deepEqual(errors, []);

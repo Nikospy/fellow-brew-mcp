@@ -3,6 +3,7 @@ import { test } from "node:test";
 import {
   brewCardView,
   coffeeHistoryView,
+  cups,
   feedbackTags,
   grinderNumber,
   pendingFeedbackView,
@@ -19,10 +20,11 @@ test("grinderNumber parses labelled and decimal settings", () => {
   assert.equal(grinderNumber(null), null);
 });
 
-test("feedbackTags reads taste dimensions from structured feedback", () => {
-  assert.deepEqual(feedbackTags({ acidity: 4, bitterness: 2, overall: "juicy" }), ["acidity 4", "bitterness 2", "overall: juicy"]);
+test("cups read the word scales of feedbackSchema and feedbackTags names them", () => {
+  const values = cups({ acidity: "high", body: "heavy", bitterness: "none", clarity: "low", rawText: "x" });
+  assert.deepEqual(values.map((c) => [c.axis, c.level]), [["acidity", 1], ["body", 1], ["bitterness", 0.25], ["clarity", 1 / 3]]);
+  assert.deepEqual(feedbackTags({ acidity: "high", sweetness: 9 }), ["acidity high"]);
   assert.deepEqual(feedbackTags(null), []);
-  assert.deepEqual(feedbackTags("sour"), []);
 });
 
 test("brewCardView carries the recipe and the apply handoff", () => {
@@ -48,24 +50,31 @@ test("brewCardView carries the recipe and the apply handoff", () => {
   assert.match(summary, /grind under test|Lever under test: grind/);
 });
 
-test("coffeeHistoryView maps runs and computes the summary", () => {
+test("coffeeHistoryView maps the D1 row as getHistory returns it (snake_case + feedback)", () => {
   const view = coffeeHistoryView(
     { id: "c1", name: "Guji" },
     "identity",
     [{ recipeId: "r1", title: "Grind finer", status: "applied", selected: true, brewRuns: 2, createdAt: "2026-12-01T00:00:00Z", primaryLever: "grind", params: {} }],
     [
-      { brewRunId: "b1", recipeId: "r1", createdAt: "2026-12-02T00:00:00Z", actualGrinderSetting: "4.5", waterMl: 300, doseG: 18, rating: 5, feedbackRawText: "sweet", feedback: { acidity: 4 } },
-      { brewRunId: "b2", recipeId: "r1", createdAt: "2026-12-03T00:00:00Z", actualGrinderSetting: "5", rating: 2, adjustmentDirection: "finer", adjustmentToSetting: "4.5", adjustmentReason: "bitter" },
-      { brewRunId: "b3", recipeId: "r1", createdAt: "2026-12-04T00:00:00Z", rating: null },
+      { brewRunId: "b1", recipe_id: "r1", created_at: "2026-12-02T00:00:00Z", actual_grinder_setting: "4.5", water_ml: 300, dose_g: 18, brew_time_s: 165, rating: 5, feedback: { rawText: "sweet", acidity: "high" } },
+      { brewRunId: "b2", recipe_id: "r1", created_at: "2026-12-03T00:00:00Z", actual_grinder_setting: "5", recipe_grinder_setting: "5.2", rating: 2, adjustmentDirection: "finer", adjustmentToSetting: "4.5", adjustmentReason: "bitter" },
+      { brewRunId: "b3", recipe_id: "r1", created_at: "2026-12-04T00:00:00Z", rating: null },
     ],
     [{ recipeId: "r1", title: null, appliedAt: "2026-12-05T00:00:00Z" }],
     "2026-12-09T10:00:00Z",
   );
-  assert.equal(view.runs.length, 3);
-  assert.equal(view.runs[0].feedbackTags?.[0], "acidity 4");
-  assert.equal(view.runs[1].adjustment?.to, "4.5");
-  assert.equal(view.runs[2].rating, null);
-  assert.match(viewSummary(view), /best 5\/5/);
+  const [first, second, third] = view.runs;
+  assert.equal(first.waterMl, 300);
+  assert.equal(first.doseG, 18);
+  assert.equal(first.brewTimeS, 165);
+  assert.equal(first.grinderSetting, "4.5");
+  assert.equal(first.feedbackText, "sweet");
+  assert.deepEqual(first.feedbackTags, ["acidity high"]);
+  assert.equal(second.adjustment?.to, "4.5");
+  assert.equal(second.adjustment?.direction, "finer");
+  assert.equal(third.rating, null);
+  assert.deepEqual(third.feedbackTags, []);
+  assert.match(viewSummary(view), /best 5\/5 at grind 4\.5/);
   assert.match(viewSummary(view), /1 awaiting feedback/);
 });
 

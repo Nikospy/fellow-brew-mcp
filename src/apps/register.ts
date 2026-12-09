@@ -22,11 +22,13 @@ import {
   getHistory,
   getProposalHistory,
   getRecipe,
+  findSameCoffeeIds,
   listUnratedAppliedRecipes,
 } from "../persistence/store";
 import { coffeeHistoryInputSchema } from "../domain";
 
 export { UI_URI, VIEW_TOOL_NAMES };
+export type { RecipeRecord };
 
 const VIEW_META = { ui: { resourceUri: UI_URI } };
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
@@ -42,7 +44,7 @@ function runTool(build: () => Promise<ViewPayload>) {
 type RecipeRecord = Awaited<ReturnType<typeof getRecipe>>;
 type ProposalRow = Awaited<ReturnType<typeof getProposalHistory>>[number];
 
-function paramsOf(recipe: NonNullable<RecipeRecord>) {
+function paramsOf(recipe: NonNullable<RecipeRecord>, payload: Record<string, unknown>) {
   const pulses = recipe.pulses_json ? (JSON.parse(recipe.pulses_json) as number[]) : [];
   return {
     waterMl: recipe.water_ml,
@@ -55,7 +57,7 @@ function paramsOf(recipe: NonNullable<RecipeRecord>) {
     bloomRatio: recipe.bloom_ratio,
     bloomDurationS: recipe.bloom_duration_s,
     pulseCount: recipe.pulse_count,
-    pulseIntervalS: 0,
+    pulseIntervalS: Number((payload?.aiden as { pulseIntervalS?: number } | undefined)?.pulseIntervalS ?? 0),
   };
 }
 
@@ -105,6 +107,7 @@ export function registerApps(server: McpServer, env: Env) {
         if (!recipe) throw new ToolError("RECIPE_NOT_FOUND", `No recipe ${recipeId}.`, { recipeId }, true, [
           "List recipes with brew_show_coffee or coffee_get_history first.",
         ]);
+        const brewRuns = ((await db().prepare("SELECT COUNT(*) AS n FROM brew_runs WHERE recipe_id = ?").bind(recipeId).first<{ n: number }>())?.n ?? 0) as number;
         const payload = recipe.recipe_payload_json ? (JSON.parse(recipe.recipe_payload_json) as Record<string, unknown>) : {};
         return brewCardView(
           { id: recipe.coffee_id, name: recipe.coffee_name },
@@ -113,8 +116,8 @@ export function registerApps(server: McpServer, env: Env) {
             title: recipe.proposal_title ?? String(payload.title ?? recipe.id),
             status: recipe.status,
             selected: Boolean(recipe.selected),
-            brewRuns: 0,
-            createdAt: "",
+            brewRuns: brewRuns,
+            createdAt: recipe.created_at ?? "",
             primaryLever: (payload.primaryLever as string | null) ?? null,
             hypothesis: recipe.hypothesis ?? (payload.hypothesis as string | null) ?? null,
             predictedCup: (payload.predictedCup as string | null) ?? null,
@@ -122,7 +125,7 @@ export function registerApps(server: McpServer, env: Env) {
             tasteTarget: recipe.taste_target ?? (payload.tasteTarget as string | null) ?? null,
             confidence: recipe.confidence ?? null,
             risk: recipe.risk ?? null,
-            params: paramsOf(recipe),
+            params: paramsOf(recipe, payload),
           },
         );
       }),
@@ -167,16 +170,27 @@ export function registerApps(server: McpServer, env: Env) {
             [],
           );
         }
-        const [coffee, proposals, runs, unrated] = await Promise.all([
+        // Same coffee stored under another name is one history, like in coffee_get_history.
+        const ids = await findSameCoffeeIds(database, coffeeId);
+        const [coffee, perId] = await Promise.all([
           findCoffeeById(database, coffeeId),
-          getProposalHistory(database, coffeeId, 20),
-          getHistory(database, coffeeId, parsed.limit ?? 20, parsed.includeFeedback ?? true),
-          listUnratedAppliedRecipes(database, coffeeId, 5),
+          Promise.all(
+            ids.map((id) =>
+              Promise.all([
+                getProposalHistory(database, id, 20),
+                getHistory(database, id, Math.ceil((parsed.limit ?? 20) / ids.length), parsed.includeFeedback ?? true),
+                listUnratedAppliedRecipes(database, id, 5),
+              ]),
+            ),
+          ),
         ]);
+        const proposals = perId.flatMap(([p]) => p);
+        const runs = perId.flatMap(([, r]) => r);
+        const unrated = perId.flatMap(([, , u]) => u);
         const titles = new Map(proposals.map((p) => [p.recipeId, p.title]));
-        const runRows = runs.map((run) => ({ ...run, recipeTitle: titles.get(String((run as Record<string, unknown>).recipeId)) ?? null }));
+        const runRows = runs.map((run) => ({ ...run, recipeTitle: titles.get(String((run as Record<string, unknown>).recipe_id)) ?? null }));
         return coffeeHistoryView(
-          { id: coffeeId, name: coffee?.name ?? "", roaster: null, origin: null },
+          { id: coffeeId, name: coffee?.name ?? "", roaster: coffee?.roaster, origin: coffee?.origin, process: coffee?.process },
           matchedBy,
           proposals.map(proposalOf),
           runRows,

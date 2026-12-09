@@ -58,6 +58,7 @@ export type BrewHistoryRun = {
   rating: number | null;
   feedbackText?: string | null;
   feedbackTags?: string[];
+  cups?: CupValue[];
   adjustment?: { direction: string; from: string | null; to: string | null; reason: string | null } | null;
 };
 
@@ -68,6 +69,7 @@ export type CoffeeHistoryView = {
   name: string;
   roaster?: string | null;
   origin?: string | null;
+  process?: string | null;
   tastingNotes?: string[];
   matchedBy: "coffeeId" | "identity" | "none";
   proposals: {
@@ -119,19 +121,33 @@ export function grinderNumber(setting: string | null | undefined): number | null
   return match ? Number(match[1]) : null;
 }
 
-export function feedbackTags(feedback: unknown): string[] {
+/** Taste axes of the recorded feedback (feedbackSchema: word scales), normalised to 0..1 for the cup grid. */
+const CUP_AXES = [
+  ["acidity", "Acidity", ["low", "medium", "high"]],
+  ["sweetness", "Sweetness", ["low", "medium", "high"]],
+  ["body", "Body", ["light", "medium", "heavy"]],
+  ["bitterness", "Bitterness", ["none", "low", "medium", "high"]],
+  ["clarity", "Clarity", ["low", "medium", "high"]],
+] as const;
+
+export type CupValue = { axis: string; label: string; level: number; word: string };
+
+export function cups(feedback: unknown): CupValue[] {
   if (!feedback || typeof feedback !== "object") return [];
-  const f = feedback as Row;
-  const tags: string[] = [];
-  for (const key of ["acidity", "sweetness", "body", "bitterness", "sourness"]) {
-    const value = num(f, key);
-    if (value !== null) tags.push(`${key} ${value}`);
+  const f = feedback as Record<string, unknown>;
+  const out: CupValue[] = [];
+  for (const [key, label, words] of CUP_AXES) {
+    const word = f[key];
+    if (typeof word !== "string") continue;
+    const index = words.indexOf(word as never);
+    if (index < 0) continue;
+    out.push({ axis: key, label, level: (index + 1) / words.length, word });
   }
-  for (const key of ["aroma", "aftertaste", "balance", "overall"]) {
-    const value = f[key];
-    if (typeof value === "string" && value.trim()) tags.push(`${key}: ${value.trim()}`);
-  }
-  return tags.slice(0, 8);
+  return out;
+}
+
+export function feedbackTags(feedback: unknown): string[] {
+  return cups(feedback).map((c) => `${c.label.toLowerCase()} ${c.word}`);
 }
 
 export function brewCardView(coffee: BrewCardView["coffee"], recipe: BrewCardView["recipe"], now = new Date().toISOString()): BrewCardView {
@@ -148,7 +164,7 @@ export function brewCardView(coffee: BrewCardView["coffee"], recipe: BrewCardVie
 }
 
 export function coffeeHistoryView(
-  coffee: { id: string; name: string; roaster?: string | null; origin?: string | null; tastingNotes?: string[] },
+  coffee: { id: string; name: string; roaster?: string | null; origin?: string | null; process?: string | null; tastingNotes?: string[] },
   matchedBy: CoffeeHistoryView["matchedBy"],
   proposals: CoffeeHistoryView["proposals"],
   runRows: Row[],
@@ -159,15 +175,16 @@ export function coffeeHistoryView(
     brewRunId: str(row, "brewRunId"),
     recipeId: str(row, "recipeId"),
     recipeTitle: (row.recipeTitle as string | null) ?? null,
-    createdAt: str(row, "createdAt"),
-    grinderSetting: (row.actualGrinderSetting as string | null) ?? (row.recipeGrinderSetting as string | null) ?? null,
+    createdAt: str(row, "created_at"),
+    grinderSetting: (row.actual_grinder_setting as string | null) ?? (row.recipeGrinderSetting as string | null) ?? null,
     recipeGrinderSetting: (row.recipeGrinderSetting as string | null) ?? null,
-    waterMl: num(row, "waterMl"),
-    doseG: num(row, "doseG"),
-    brewTimeS: num(row, "brewTimeS"),
+    waterMl: num(row, "water_ml"),
+    doseG: num(row, "dose_g"),
+    brewTimeS: num(row, "brew_time_s"),
     rating: num(row, "rating"),
-    feedbackText: (row.feedbackRawText as string | null) ?? null,
+    feedbackText: ((row.feedback as { rawText?: string } | null)?.rawText ?? null) as string | null,
     feedbackTags: feedbackTags(row.feedback),
+    cups: cups(row.feedback),
     adjustment: row.adjustmentDirection || row.adjustmentToSetting
       ? {
           direction: String(row.adjustmentDirection ?? ""),
@@ -184,6 +201,7 @@ export function coffeeHistoryView(
     name: coffee.name,
     roaster: coffee.roaster ?? null,
     origin: coffee.origin ?? null,
+    process: coffee.process ?? null,
     tastingNotes: coffee.tastingNotes ?? [],
     matchedBy,
     proposals,

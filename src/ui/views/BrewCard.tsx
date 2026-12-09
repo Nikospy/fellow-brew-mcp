@@ -3,37 +3,66 @@ import type { BrewCardView } from "../../apps/builders";
 import type { Bridge } from "../bridge";
 
 const LEVER_LABEL: Record<string, string> = {
-  baseline: "Baseline",
-  grind: "Grind",
-  ratio: "Ratio",
-  temperature: "Temperature",
-  agitation: "Agitation",
-  bloom: "Bloom",
+  baseline: "baseline",
+  grind: "grind",
+  ratio: "ratio",
+  temperature: "temperature",
+  agitation: "agitation",
+  bloom: "bloom",
 };
 
-/** The brew timeline: bloom, then the pulses with their temperatures, then the drawdown. */
-function Timeline({ p }: { p: BrewCardView["recipe"]["params"] }) {
-  const total = p.pulseIntervalS * (p.pulseCount - 1) + p.bloomDurationS;
-  const events: { label: string; seconds: number; temp: number }[] = [];
-  if (p.bloomEnabled && p.bloomDurationS > 0) events.push({ label: `Bloom ${p.bloomDurationS}s · ${(p.bloomRatio).toFixed(1)}:1`, seconds: 0, temp: p.bloomTemperatureC });
+type Pour = { key: string; label: string; ml: number; atS: number; temp: number; seconds: number };
+
+/**
+ * The pour plan on a water axis: each segment is as wide as the water it holds, labelled with
+ * the moment it starts and its temperature. Aiden splits the post-bloom water evenly across pulses.
+ */
+export function poursOf(p: BrewCardView["recipe"]["params"], doseG: number): Pour[] {
+  const bloomMl = p.bloomEnabled ? doseG * p.bloomRatio : 0;
+  const perPulse = (p.waterMl - bloomMl) / Math.max(1, p.pulseCount);
+  const out: Pour[] = [];
+  if (bloomMl > 0) out.push({ key: "bloom", label: "Bloom", ml: bloomMl, atS: 0, temp: p.bloomTemperatureC, seconds: p.bloomDurationS });
   for (let i = 0; i < p.pulseCount; i++) {
-    events.push({ label: `Pulse ${i + 1}`, seconds: p.bloomDurationS + i * p.pulseIntervalS, temp: p.pulseTemperaturesC[i] ?? p.bloomTemperatureC });
+    out.push({ key: `p${i}`, label: `P${i + 1}`, ml: perPulse, atS: p.bloomEnabled ? p.bloomDurationS + i * p.pulseIntervalS : i * p.pulseIntervalS, temp: p.pulseTemperaturesC[i] ?? p.bloomTemperatureC, seconds: 0 });
   }
+  return out;
+}
+
+const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+function BrewBar({ p, dose }: { p: BrewCardView["recipe"]["params"]; dose: number }) {
+  const pours = poursOf(p, dose);
+  const temps = pours.map((x) => x.temp);
+  const hot = Math.max(...temps);
+  const cold = Math.min(...temps);
+  const last = pours[pours.length - 1];
+  const end = last.atS;
   return (
-    <div className="timeline" role="img" aria-label={`Pour timeline: ${events.length} pours, ${total}s pour time`}>
-      {events.map((e) => (
-        <div className="tl-event" key={e.label}>
-          <span className="tl-dot" style={e.temp !== p.bloomTemperatureC ? { borderColor: "var(--warn)" } : undefined} aria-hidden="true" />
-          <div>
-            <div className="tl-label">{e.label}</div>
-            <div className="tl-sub">
-              {e.seconds > 0 ? `at ${e.seconds}s · ` : ""}
-              {e.temp}°C
+    <div className="bar-wrap">
+      <div className="brew-bar" role="img" aria-label={`Pour plan: ${pours.map((x) => `${x.label} ${Math.round(x.ml)} ml at ${mmss(x.atS)}, ${x.temp}°C`).join("; ")}. All water in by ${mmss(end)}.`}>
+        {pours.map((pour) => {
+          const heat = hot === cold ? 0.55 : 0.25 + (0.6 * (pour.temp - cold)) / (hot - cold);
+          return (
+            <div className={`segment ${pour.key === "bloom" ? "segment-bloom" : ""}`} style={{ width: `${(pour.ml / p.waterMl) * 100}%` }}>
+              <div className="fill" style={{ opacity: heat }} />
+              <div className="segment-label">
+                <b>{pour.label}</b>
+                <span className="mono">{Math.round(pour.ml)} ml</span>
+              </div>
             </div>
-          </div>
-        </div>
-      ))}
-      <div className="tl-total">{total}s pour time</div>
+          );
+        })}
+      </div>
+      <div className="bar-time">
+        {pours.map((pour) => (
+          <span key={pour.key} className="mono bar-tick" style={{ left: `${pours.slice(0, pours.indexOf(pour)).reduce((n, x) => n + x.ml, 0) / p.waterMl * 100}%` }}>
+            {mmss(pour.atS)}
+          </span>
+        ))}
+        <span className="bar-temps mono">
+          {cold === hot ? `${hot}°C` : `${cold}–${hot}°C`}
+        </span>
+      </div>
     </div>
   );
 }
@@ -41,20 +70,14 @@ function Timeline({ p }: { p: BrewCardView["recipe"]["params"] }) {
 export function BrewCard({ view, bridge }: { view: BrewCardView; bridge: Bridge | null }) {
   const { coffee, recipe } = view;
   const [copied, setCopied] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const dose = recipe.params.doseG;
-  const water = recipe.params.waterMl;
   const p = recipe.params;
+  const applied = recipe.status === "applied";
 
   const copySummary = () => {
-    const lines = [
-      `${recipe.title} — ${coffee.name}`,
-      `${dose}g · 1:${p.ratio} · ${water}ml`,
-      `Grind: ${p.grinderSetting}`,
-      p.bloomEnabled ? `Bloom: ${p.bloomDurationS}s at ${p.bloomTemperatureC}°C (${p.bloomRatio}:1)` : "No bloom",
-      `Pulses: ${p.pulseCount}${p.pulseTemperaturesC.some((t) => t !== p.bloomTemperatureC) ? ` at ${p.pulseTemperaturesC.join("/")}°C` : ` at ${p.bloomTemperatureC}°C`}`,
-    ];
-    navigator.clipboard?.writeText(lines.join("\n")).then(
+    const pours = poursOf(p, p.doseG)
+      .map((x) => `${x.label} ${Math.round(x.ml)}ml @${mmss(x.atS)} ${x.temp}°C`)
+      .join(" | ");
+    navigator.clipboard?.writeText(`${recipe.title} — ${coffee.name}\n${p.doseG}g : ${p.waterMl}ml (1:${p.ratio}) · grind ${p.grinderSetting}\n${pours}`).then(
       () => {
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
@@ -66,39 +89,52 @@ export function BrewCard({ view, bridge }: { view: BrewCardView; bridge: Bridge 
   return (
     <section className="card brew-card" aria-label={`Recipe ${recipe.title}`}>
       <header className="card-head">
-        <div>
-          <div className="card-kicker">{coffee.name}</div>
-          <h2 className="card-title">{recipe.title}</h2>
+        <div className="spec">
+          <div className="spec-row">
+            <span className="spec-label">Lot</span>
+            <span className="spec-value">{coffee.name}</span>
+          </div>
+          {coffee.roaster ? (
+            <div className="spec-row">
+              <span className="spec-label">Roaster</span>
+              <span className="spec-value">{coffee.roaster}</span>
+            </div>
+          ) : null}
+          {coffee.origin ? (
+            <div className="spec-row">
+              <span className="spec-label">Origin</span>
+              <span className="spec-value">{coffee.origin}</span>
+            </div>
+          ) : null}
         </div>
-        {recipe.primaryLever && recipe.primaryLever !== "baseline" ? (
-          <span className={`chip chip-lever`} title="The one variable this recipe tests against the others">
-            {LEVER_LABEL[recipe.primaryLever] ?? recipe.primaryLever}
-          </span>
-        ) : (
-          <span className="chip">Baseline</span>
-        )}
+        <div className="stamp">
+          <span className="stamp-label">variable</span>
+          <span className="stamp-value">{LEVER_LABEL[recipe.primaryLever ?? ""] ?? recipe.primaryLever ?? "—"}</span>
+        </div>
       </header>
 
-      <div className="brew-stats" role="list">
-        <div className="stat" role="listitem">
-          <div className="stat-value">{dose}<span className="stat-unit">g</span></div>
-          <div className="stat-label">coffee</div>
+      <h2 className="card-title">{recipe.title}</h2>
+
+      <div className="brew-stats">
+        <div className="stat">
+          <div className="stat-value mono">{p.doseG}<span className="stat-unit">g</span></div>
+          <div className="stat-label">dose</div>
         </div>
-        <div className="stat" role="listitem">
-          <div className="stat-value">{water}<span className="stat-unit">ml</span></div>
+        <div className="stat">
+          <div className="stat-value mono">{p.waterMl}<span className="stat-unit">ml</span></div>
           <div className="stat-label">water</div>
         </div>
-        <div className="stat" role="listitem">
-          <div className="stat-value">1:{p.ratio}</div>
+        <div className="stat">
+          <div className="stat-value mono">1:{p.ratio}</div>
           <div className="stat-label">ratio</div>
         </div>
-        <div className="stat" role="listitem">
-          <div className="stat-value stat-grind" title={p.grinderSetting}>{p.grinderSetting}</div>
+        <div className="stat">
+          <div className="stat-value mono">{p.grinderSetting}</div>
           <div className="stat-label">grind</div>
         </div>
       </div>
 
-      <Timeline p={p} />
+      <BrewBar p={p} dose={p.doseG} />
 
       {recipe.hypothesis || recipe.predictedCup ? (
         <div className="card-sections">
@@ -123,49 +159,25 @@ export function BrewCard({ view, bridge }: { view: BrewCardView; bridge: Bridge 
         </div>
       ) : null}
 
-      {recipe.status === "applied" ? (
+      {applied ? (
         <div className="banner banner-ok" role="status">
-          Sent to Aiden{recipe.brewRuns > 0 ? ` · ${recipe.brewRuns} brew(s) recorded` : " · waiting for your first brew"}
+          On Aiden{recipe.brewRuns > 0 ? ` · ${recipe.brewRuns} brew${recipe.brewRuns > 1 ? "s" : ""} logged` : " · no brew logged yet"}
         </div>
-      ) : (
-        <div className="card-actions">
-          <button type="button" className="btn btn-primary" onClick={() => bridge?.sendMessage(`Apply "${recipe.title}" (${recipe.recipeId}) to Aiden.`)}>
-            Brew this on Aiden
-          </button>
-          <button type="button" className="btn" onClick={copySummary}>{copied ? "Copied ✓" : "Copy recipe"}</button>
-        </div>
-      )}
-
-      {recipe.status === "applied" && (
-        <div className="card-actions">
-          <button type="button" className="btn" onClick={() => bridge?.sendMessage(`Rate the brew of "${recipe.title}" (${recipe.recipeId}).`)}>
-            Rate this brew
-          </button>
-        </div>
-      )}
-
-      <button type="button" className="link-btn" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-        {expanded ? "Hide details" : "All parameters"}
-      </button>
-      {expanded ? (
-        <dl className="params-list">
-          {([
-            ["Bloom", p.bloomEnabled ? `${p.bloomDurationS}s · ${p.bloomRatio}:1 · ${p.bloomTemperatureC}°C` : "off"],
-            ["Pulses", `${p.pulseCount}${p.pulseIntervalS ? ` · every ${p.pulseIntervalS}s` : ""}`],
-            ["Pulse temps", `${p.pulseTemperaturesC.join(" / ")} °C`],
-            ["Dose : water", `${dose} g : ${water} ml`],
-            ["Confidence", recipe.confidence ?? "—"],
-            ["Risk", recipe.risk ?? "—"],
-            ...(recipe.tasteTarget ? [["Taste target", recipe.tasteTarget]] : []),
-          ] as [string, string][])
-            .map(([k, val]) => (
-              <div className="param-row" key={String(k)}>
-                <dt>{String(k)}</dt>
-                <dd>{String(val)}</dd>
-              </div>
-            ))}
-        </dl>
       ) : null}
+
+      <div className="card-actions">
+        {!applied ? (
+          <button type="button" className="btn btn-primary" onClick={() => bridge?.sendMessage(`Apply "${recipe.title}" (${recipe.recipeId}) to Aiden.`)}>
+            Send to Aiden
+          </button>
+        ) : null}
+        {applied ? (
+          <button type="button" className="btn btn-primary" onClick={() => bridge?.sendMessage(`Log a brew of "${recipe.title}" (${recipe.recipeId}).`)}>
+            Log a brew
+          </button>
+        ) : null}
+        <button type="button" className="btn" onClick={copySummary}>{copied ? "Copied" : "Copy plan"}</button>
+      </div>
     </section>
   );
 }

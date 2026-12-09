@@ -80,7 +80,7 @@ Point your MCP client at `https://<worker>/mcp` with `Authorization: Bearer <MCP
 
 ```sh
 npm test        # 29 unit tests: guardrails, diversity, identity, adapters, view builders
-npm run test:e2e  # 6 browser tests: the three views render light/dark, interact, and never log console errors
+npm run test:e2e  # 6 browser tests: the three views render from real-shaped data, interact, and never log console errors
 ```
 
 The e2e suite runs the real built UI bundle in headless Chromium via the MCP Apps preview mode.

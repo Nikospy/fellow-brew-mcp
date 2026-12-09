@@ -1,3 +1,5 @@
+import { coffeeHistoryView } from "../../src/apps/builders.ts";
+
 /** Fixture view payloads for the preview-mode e2e tests. */
 export const brewCard = {
   view: "brew-card",
@@ -26,27 +28,24 @@ export const brewCard = {
   apply: { recipeId: "r1", note: "Confirm, then coffee_apply_recipe." },
 };
 
-export const coffeeHistory = {
-  view: "coffee-history",
-  generatedAt: "2026-12-09T10:00:00Z",
-  coffeeId: "c1",
-  name: "Guji Ethiopia",
-  roaster: "Test Roastery",
-  origin: "Guji, Ethiopia",
-  tastingNotes: ["blueberry"],
-  matchedBy: "identity",
-  proposals: [
-    { recipeId: "r1", title: "Grind finer", status: "applied", selected: true, brewRuns: 3, createdAt: "2026-12-01T00:00:00Z", primaryLever: "grind", params: {} },
+/** Built from rows shaped exactly like getHistory() output (snake_case + `feedback`), not by hand. */
+export const coffeeHistory = coffeeHistoryView(
+  { id: "c1", name: "Guji Ethiopia", roaster: "Test Roastery", origin: "Guji, Ethiopia", process: "washed" },
+  "identity",
+  [
+    { recipeId: "r1", title: "Grind finer", status: "applied", selected: true, brewRuns: 5, createdAt: "2026-12-01T00:00:00Z", primaryLever: "grind", params: {} },
     { recipeId: "r2", title: "Baseline", status: "draft", selected: false, brewRuns: 0, createdAt: "2026-12-02T00:00:00Z", primaryLever: "baseline", params: {} },
   ],
-  runs: [
-    { brewRunId: "b1", recipeId: "r1", recipeTitle: "Grind finer", createdAt: "2026-12-05T00:00:00Z", grinderSetting: "4.5", recipeGrinderSetting: "4.5", waterMl: 300, doseG: 18, brewTimeS: 165, rating: 5, feedbackText: "Sweet, juicy, best so far.", feedbackTags: ["acidity 4"], adjustment: null },
-    { brewRunId: "b2", recipeId: "r1", recipeTitle: "Grind finer", createdAt: "2026-12-04T00:00:00Z", grinderSetting: "5", recipeGrinderSetting: "5", rating: 2, feedbackText: "Bitter and drying.", feedbackTags: [], adjustment: { direction: "finer", from: "5", to: "4.5", reason: "bitter finish" } },
-    { brewRunId: "b3", recipeId: "r1", recipeTitle: "Grind finer", createdAt: "2026-12-03T00:00:00Z", grinderSetting: "4.5", rating: null, feedbackText: null, feedbackTags: [], adjustment: null },
+  [
+    { brewRunId: "b6", recipe_id: "r1", created_at: "2026-12-08T00:00:00Z", actual_grinder_setting: "4.4", brew_time_s: 168, water_ml: 300, dose_g: 18, rating: 5, feedback: { rawText: "Sweet, juicy, best so far.", acidity: "high", body: "medium", bitterness: "low", clarity: "high" } },
+    { brewRunId: "b5", recipe_id: "r1", created_at: "2026-12-07T00:00:00Z", actual_grinder_setting: "4.9", brew_time_s: 170, water_ml: 300, dose_g: 18, rating: 4, feedback: { rawText: "Bright, slightly sharp at the end.", acidity: "high", body: "light", bitterness: "none" } },
+    { brewRunId: "b4", recipe_id: "r1", created_at: "2026-12-06T00:00:00Z", actual_grinder_setting: "6.2", brew_time_s: 181, water_ml: 300, dose_g: 18, rating: 2, feedback: { rawText: "Bitter and drying.", acidity: "low", body: "heavy", bitterness: "high", clarity: "low" }, adjustmentDirection: "finer", adjustmentToSetting: "5.4", adjustmentReason: "bitter finish" },
+    { brewRunId: "b3", recipe_id: "r1", created_at: "2026-12-05T00:00:00Z", actual_grinder_setting: "5.4", brew_time_s: 175, water_ml: 300, dose_g: 18, rating: 3, feedback: { rawText: "Balanced but flat.", acidity: "medium", body: "medium", bitterness: "low" }, adjustmentDirection: "finer", adjustmentToSetting: "4.9", adjustmentReason: "flat" },
+    { brewRunId: "b2", recipe_id: "r1", created_at: "2026-12-04T00:00:00Z", actual_grinder_setting: "4.0", brew_time_s: 160, water_ml: 300, dose_g: 18, rating: null },
   ],
-  unratedApplied: [{ recipeId: "r1", title: "Grind finer", appliedAt: "2026-12-06T00:00:00Z" }],
-  ratingScale: { min: 1, max: 5 },
-};
+  [],
+  "2026-12-09T10:00:00Z",
+);
 
 export const pendingFeedback = {
   view: "pending-feedback",

@@ -1,6 +1,6 @@
 # Fellow Brew MCP
 
-A thinking partner for pour-over coffee on the [Fellow Aiden](https://fellowproducts.com/pages/aiden) roaster — an MCP server whose answers are **interactive apps in the chat**, not JSON dumps.
+A thinking partner for pour-over coffee on the [Fellow Aiden](https://fellowproducts.com/pages/aiden) brewer — an MCP server whose answers are **interactive apps in the chat**, not JSON dumps.
 
 You show it a bag of coffee (any vision-capable chat client), it researches the bean, proposes 2–5 *perceptibly different* brew experiments, sends the chosen one to your Aiden, tracks every brew you make, and learns from how each cup tasted.
 
@@ -44,7 +44,7 @@ The division of labor is deliberate: the **agent** does vision, research and hyp
 
 ## Requirements
 
-- A Fellow Aiden roaster (firmware with the HTTPS API — see `AIDEN_ADAPTER.md`)
+- A Fellow Aiden brewer (firmware with the HTTPS API — see `AIDEN_ADAPTER.md`)
 - A Cloudflare account with Workers + D1 (free tier is enough)
 - Any MCP client that supports MCP Apps for the interactive views (Claude, ChatGPT, VS Code); every other tool works in plain text clients too
 

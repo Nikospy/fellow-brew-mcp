@@ -403,7 +403,7 @@ export async function getRecipe(db: D1Database, recipeId: string) {
               r.pulses_json, r.recipe_payload_json, r.proposal_group_id,
               r.proposal_title, r.variation, r.hypothesis, r.taste_target,
               r.rationale, r.experiment, r.confidence, r.risk, r.source_ids_json,
-              r.research_snapshot_id, r.llm_model, r.prompt_version, r.selected, r.created_at,
+              r.research_snapshot_id, r.llm_model, r.prompt_version, r.selected, r.created_at
        FROM brew_recipes r JOIN coffees c ON c.id = r.coffee_id
        WHERE r.id = ?`,
     )

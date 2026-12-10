@@ -88,6 +88,12 @@ if (!process.env.RUN_E2E) {
       assert.equal(await page.locator(".banner-warn").count(), 0);
       assert.ok(await page.locator(".cup").count() >= 4, "cup grid from feedback");
       assert.ok(await page.isVisible(".dial-svg"), "dial-in chart should render");
+      const outside = await page.$$eval(".dial-svg .dial-pt", (points) => points.filter((point) => {
+        const dot = point.getBoundingClientRect();
+        const chart = point.closest("svg")!.getBoundingClientRect();
+        return dot.left < chart.left || dot.right > chart.right;
+      }).length);
+      assert.equal(outside, 0, "every rated brew should sit inside the chart");
       assert.match(await page.textContent(".run-list")!, /grind 4\.4 · 168s · 18g : 300ml/, "row fields from the snake_case D1 row");
       const runs = await page.textContent(".run-list");
       assert.match(runs!, /Sweet, juicy/);

@@ -25,7 +25,7 @@ import {
   findSameCoffeeIds,
   listUnratedAppliedRecipes,
 } from "../persistence/store";
-import { coffeeHistoryInputSchema } from "../domain";
+import { coffeeHistoryInputSchema, type BrewRecipe } from "../domain";
 
 export { UI_URI, VIEW_TOOL_NAMES };
 export type { RecipeRecord };
@@ -45,7 +45,10 @@ type RecipeRecord = Awaited<ReturnType<typeof getRecipe>>;
 type ProposalRow = Awaited<ReturnType<typeof getProposalHistory>>[number];
 
 function paramsOf(recipe: NonNullable<RecipeRecord>, payload: Record<string, unknown>) {
-  const pulses = recipe.pulses_json ? (JSON.parse(recipe.pulses_json) as number[]) : [];
+  // Proposals store the device settings under recipe.aiden, single decisions under aiden.
+  const nested = payload.recipe as { aiden?: Partial<BrewRecipe["aiden"]> } | undefined;
+  const aiden = nested?.aiden ?? (payload.aiden as Partial<BrewRecipe["aiden"]> | undefined);
+  const pulses = aiden?.pulseTemperaturesC ?? [];
   return {
     waterMl: recipe.water_ml,
     doseG: recipe.dose_g,
@@ -57,7 +60,7 @@ function paramsOf(recipe: NonNullable<RecipeRecord>, payload: Record<string, unk
     bloomRatio: recipe.bloom_ratio,
     bloomDurationS: recipe.bloom_duration_s,
     pulseCount: recipe.pulse_count,
-    pulseIntervalS: Number((payload?.aiden as { pulseIntervalS?: number } | undefined)?.pulseIntervalS ?? 0),
+    pulseIntervalS: aiden?.pulseIntervalS ?? 0,
   };
 }
 

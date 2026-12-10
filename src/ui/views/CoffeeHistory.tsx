@@ -25,7 +25,7 @@ function DialIn({ runs }: { runs: CoffeeHistoryView["runs"] }) {
   const hi = Math.max(...pts.map((p) => p.grind!));
   const span = hi - lo;
   const pad = span === 0 ? 1 : span * 0.25;
-  const x = (g: number) => padL + ((g - (lo - pad)) / (hi - pad - (lo + pad) + 2 * pad || 1)) * (w - padL - padR);
+  const x = (g: number) => padL + ((g - (lo - pad)) / (span + 2 * pad)) * (w - padL - padR);
   const y = (r: number) => padT + (1 - (r - 1) / 4) * (h - padT - padB);
   return (
     <figure className="dial">

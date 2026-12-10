@@ -59,7 +59,8 @@ npm run typecheck && npm test
 Create the database and run locally:
 
 ```sh
-npx wrangler d1 create fellow-brew   # put the id into wrangler.jsonc
+npx wrangler d1 create fellow-brew
+cp wrangler.jsonc wrangler.local.jsonc   # gitignored; put the database id here
 npx wrangler d1 migrations apply fellow-brew --local
 npm run dev                          # http://localhost:8787/mcp
 ```
@@ -67,10 +68,10 @@ npm run dev                          # http://localhost:8787/mcp
 Deploy:
 
 ```sh
-npx wrangler d1 migrations apply fellow-brew --remote
-npx wrangler secret put MCP_AUTH_TOKEN
-npx wrangler secret put FELLOW_EMAIL
-npx wrangler secret put FELLOW_PASSWORD
+npx wrangler d1 migrations apply fellow-brew --remote -c wrangler.local.jsonc
+npx wrangler secret put MCP_AUTH_TOKEN -c wrangler.local.jsonc
+npx wrangler secret put FELLOW_EMAIL -c wrangler.local.jsonc
+npx wrangler secret put FELLOW_PASSWORD -c wrangler.local.jsonc
 npm run deploy                       # builds the UI bundle, then deploys the worker
 ```
 

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "npm run build:ui && wrangler deploy",
+    "deploy": "npm run build:ui && wrangler deploy -c wrangler.local.jsonc",
     "typecheck": "tsc --noEmit && npm run typecheck:ui",
     "test": "node --experimental-strip-types --test test/**/*.test.ts",
     "instructions:sync": "node scripts/sync-instructions.mjs",
